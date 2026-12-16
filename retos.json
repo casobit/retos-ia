@@ -1,0 +1,283 @@
+{
+ "version": "lote-1-borrador-2",
+ "categorias": [
+  {
+   "id": "funciona",
+   "nombre": "Cómo funciona"
+  },
+  {
+   "id": "prompts",
+   "nombre": "Úsala bien"
+  },
+  {
+   "id": "oscuro",
+   "nombre": "Lado oscuro"
+  },
+  {
+   "id": "falsos",
+   "nombre": "Detectar falsos"
+  }
+ ],
+ "retos": [
+  {
+   "id": 1,
+   "cat": "funciona",
+   "nivel": 1,
+   "pregunta": "¿Qué hace realmente un modelo como ChatGPT al responder?",
+   "opciones": [
+    "Busca en Google",
+    "Consulta una base de datos de respuestas",
+    "Predice la siguiente palabra más probable"
+   ],
+   "correcta": 2,
+   "explicacion": "Genera texto palabra por palabra según lo que es más probable."
+  },
+  {
+   "id": 2,
+   "cat": "funciona",
+   "nivel": 1,
+   "pregunta": "¿Por qué la IA a veces inventa datos?",
+   "opciones": [
+    "Porque prioriza lo que suena correcto, no lo verdadero",
+    "Porque está mal programada",
+    "Porque se conecta a sitios falsos"
+   ],
+   "correcta": 0,
+   "explicacion": "Se llama alucinación: completa lo que suena bien, aunque no sea cierto."
+  },
+  {
+   "id": 3,
+   "cat": "funciona",
+   "nivel": 2,
+   "pregunta": "En una conversación muy larga la IA olvida lo del inicio. ¿Por qué?",
+   "opciones": [
+    "Se cansa",
+    "Tiene un límite de contexto",
+    "Borra el historial a propósito"
+   ],
+   "correcta": 1,
+   "explicacion": "Solo \"ve\" una cantidad limitada de texto a la vez, como una mesa de trabajo."
+  },
+  {
+   "id": 4,
+   "cat": "funciona",
+   "nivel": 2,
+   "pregunta": "¿Qué diferencia a un agente de un chat?",
+   "opciones": [
+    "Es más rápido",
+    "Habla con voz",
+    "Usa herramientas y completa tareas por varios pasos"
+   ],
+   "correcta": 2,
+   "explicacion": "El chat te aconseja; el agente actúa: navega, escribe correos, mueve archivos."
+  },
+  {
+   "id": 5,
+   "cat": "funciona",
+   "nivel": 3,
+   "pregunta": "Un modelo \"open-weights\" significa que…",
+   "opciones": [
+    "Puedes descargarlo y correrlo en tu propio equipo",
+    "Es gratis en la web",
+    "No tiene filtros"
+   ],
+   "correcta": 0,
+   "explicacion": "Por eso hay modelos que corren hasta en una Raspberry Pi."
+  },
+  {
+   "id": 6,
+   "cat": "prompts",
+   "nivel": 1,
+   "pregunta": "¿Cuál pedido da mejor resultado?",
+   "opciones": [
+    "\"Hazme un post\"",
+    "\"Eres community manager. Escribe un post de Instagram para una panadería en Lima que lanza pan de chocolate, tono cercano, máximo 50 palabras\"",
+    "\"Post panadería chocolate\""
+   ],
+   "correcta": 1,
+   "explicacion": "Rol + tarea + contexto + formato."
+  },
+  {
+   "id": 7,
+   "cat": "prompts",
+   "nivel": 1,
+   "pregunta": "La IA te dio una respuesta larga y confusa. ¿Qué haces?",
+   "opciones": [
+    "Empiezas de cero",
+    "Cambias de IA",
+    "Le pides \"resúmelo en 3 puntos para un principiante\""
+   ],
+   "correcta": 2,
+   "explicacion": "Pedir un formato y un público concreto ordena la respuesta."
+  },
+  {
+   "id": 8,
+   "cat": "prompts",
+   "nivel": 2,
+   "pregunta": "Quieres que la IA no invente fuentes. ¿Qué le pides?",
+   "opciones": [
+    "\"Si no estás seguro, dilo, y dame enlaces que pueda verificar\"",
+    "\"No mientas\"",
+    "\"Sé preciso\""
+   ],
+   "correcta": 0,
+   "explicacion": "Darle permiso de decir \"no sé\" y pedir enlaces te deja verificar."
+  },
+  {
+   "id": 9,
+   "cat": "prompts",
+   "nivel": 2,
+   "pregunta": "Para analizar un PDF de 100 páginas, lo mejor es…",
+   "opciones": [
+    "Copiar y pegar por partes",
+    "Pedir un resumen y confiar en todo",
+    "Subirlo y hacer preguntas concretas sobre él"
+   ],
+   "correcta": 2,
+   "explicacion": "Las preguntas concretas dan respuestas que puedes comprobar en el documento."
+  },
+  {
+   "id": 10,
+   "cat": "prompts",
+   "nivel": 3,
+   "pregunta": "¿Qué es dar \"ejemplos\" en un prompt (few-shot)?",
+   "opciones": [
+    "Pedir varias respuestas",
+    "Mostrarle 2 o 3 ejemplos del resultado que quieres antes de pedirle el tuyo",
+    "Hacer preguntas cortas"
+   ],
+   "correcta": 1,
+   "explicacion": "Con ejemplos, la IA copia el estilo y el formato que buscas."
+  },
+  {
+   "id": 11,
+   "cat": "oscuro",
+   "nivel": 1,
+   "pregunta": "Recibes un audio de un familiar pidiendo dinero urgente. ¿Qué haces primero?",
+   "opciones": [
+    "Colgar y llamarlo tú a su número de siempre",
+    "Depositar rápido",
+    "Pedirle una foto"
+   ],
+   "correcta": 0,
+   "explicacion": "Las voces se pueden clonar con pocos segundos de audio."
+  },
+  {
+   "id": 12,
+   "cat": "oscuro",
+   "nivel": 1,
+   "pregunta": "¿Qué NO deberías pegar en un chat de IA?",
+   "opciones": [
+    "Una receta",
+    "Un texto para corregir",
+    "Contraseñas o datos de clientes"
+   ],
+   "correcta": 2,
+   "explicacion": "Lo que escribes puede guardarse; los datos sensibles no van ahí."
+  },
+  {
+   "id": 13,
+   "cat": "oscuro",
+   "nivel": 2,
+   "pregunta": "Hiciste una app con IA y funciona. ¿Qué falta?",
+   "opciones": [
+    "Nada",
+    "Revisar seguridad: contraseñas, accesos y datos expuestos",
+    "Cambiar los colores"
+   ],
+   "correcta": 1,
+   "explicacion": "El código de IA puede funcionar y aun así ser inseguro."
+  },
+  {
+   "id": 14,
+   "cat": "oscuro",
+   "nivel": 2,
+   "pregunta": "Un agente te pide acceso a tu correo y tu banco para \"organizarte\". ¿Qué haces?",
+   "opciones": [
+    "Le das solo lo mínimo necesario y revisas lo que hace",
+    "Le das todo",
+    "Lo dejas trabajar sin mirar"
+   ],
+   "correcta": 0,
+   "explicacion": "Más permisos, más riesgo: dale solo lo que necesita."
+  },
+  {
+   "id": 15,
+   "cat": "oscuro",
+   "nivel": 3,
+   "pregunta": "¿Qué es una \"inyección de prompt\"?",
+   "opciones": [
+    "Un prompt muy largo",
+    "Un error de conexión",
+    "Instrucciones escondidas en una web o documento que engañan a la IA para que haga otra cosa"
+   ],
+   "correcta": 2,
+   "explicacion": "Es uno de los mayores riesgos de los agentes que leen webs y correos."
+  },
+  {
+   "id": 16,
+   "cat": "falsos",
+   "nivel": 1,
+   "pregunta": "¿Cuál es la mejor pista de que un video puede ser IA?",
+   "opciones": [
+    "Buena calidad",
+    "Detalles que fallan: manos, texto, reflejos, sombras",
+    "Que sea corto"
+   ],
+   "correcta": 1,
+   "explicacion": "Cada vez fallan menos, así que verifica también la fuente."
+  },
+  {
+   "id": 17,
+   "cat": "falsos",
+   "nivel": 1,
+   "pregunta": "Ves una noticia impactante con una foto. ¿Qué haces antes de compartir?",
+   "opciones": [
+    "Buscar si medios confiables la publicaron",
+    "Compartir rápido",
+    "Mirar los likes"
+   ],
+   "correcta": 0,
+   "explicacion": "Si es real y grande, más de un medio serio la tendrá."
+  },
+  {
+   "id": 18,
+   "cat": "falsos",
+   "nivel": 2,
+   "pregunta": "¿Qué herramienta ayuda a saber de dónde salió una imagen?",
+   "opciones": [
+    "La calculadora",
+    "Un antivirus",
+    "La búsqueda inversa de imágenes (Google Lens)"
+   ],
+   "correcta": 2,
+   "explicacion": "Te muestra dónde apareció antes la imagen y en qué contexto."
+  },
+  {
+   "id": 19,
+   "cat": "falsos",
+   "nivel": 2,
+   "pregunta": "Un \"experto\" en un video promete duplicar tu dinero con un bot de IA. Lo más probable es…",
+   "opciones": [
+    "Una estafa con video falso o testimonios inventados",
+    "Una oportunidad",
+    "Un curso oficial"
+   ],
+   "correcta": 0,
+   "explicacion": "Ganancias garantizadas y rápidas son la señal clásica de estafa."
+  },
+  {
+   "id": 20,
+   "cat": "falsos",
+   "nivel": 3,
+   "pregunta": "¿Por qué es difícil confiar en detectores de \"texto hecho por IA\"?",
+   "opciones": [
+    "Son caros",
+    "Fallan seguido y marcan textos humanos como IA",
+    "Solo funcionan en inglés"
+   ],
+   "correcta": 1,
+   "explicacion": "Dan falsos positivos con frecuencia: no sirven como prueba."
+  }
+ ]
+}

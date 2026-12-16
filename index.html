@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Retos de IA</title>
+<meta name="claude:search" content="Prototipo de una página de retos diarios sobre inteligencia artificial en español. El usuario hace un test de nivel, responde el reto del día de 3 preguntas, suma racha y puntos para subir de nivel, compara su puntaje con el promedio y copia una tarjeta para compartir. Estilo app móvil con franja azul cobalto, parecido a apps de aprendizaje con rachas.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#eef2ff,#0a0d18);--card:light-dark(#fff,#141a2e);--ink:light-dark(#0b0d14,#eef1fb);--mute:light-dark(#4a5170,#a9b1cc);--co:#1240e0;--co2:light-dark(#1240e0,#5b7cff);--line:light-dark(#d5dcf5,#26304f);--hot:#ff5a1f;--ok:light-dark(#0a7d46,#3ad68a);--okbg:light-dark(#e3f6ec,#0f2a1e);--bad:light-dark(#c0262d,#ff7a7f);--badbg:light-dark(#fde8e8,#33161a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.big{font-family:"Space Grotesk",system-ui,sans-serif;line-height:1.1;margin:0}
+button{font:inherit;cursor:pointer;border:0;border-radius:14px;min-height:48px;padding:12px 18px}
+button:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+.top{background:var(--co);color:#fff;padding:14px max(16px,4vw) 64px}
+.bar{max-width:600px;margin:0 auto;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.brand{font:700 20px "Space Grotesk",sans-serif;margin-right:auto}
+.pill{background:rgba(255,255,255,.14);border-radius:99px;padding:6px 12px;font-weight:600;display:flex;align-items:center;gap:6px;white-space:nowrap}
+.flame{width:16px;height:18px}
+.lvl{max-width:600px;margin:18px auto 0}
+.lvl h1{font-size:clamp(30px,6vw,44px)}
+.xp{height:10px;background:rgba(255,255,255,.2);border-radius:99px;margin-top:12px;overflow:hidden}
+.xp i{display:block;height:100%;background:#fff;border-radius:99px;transition:width .5s}
+.lvl small{opacity:.85;font-size:14px}
+main{max-width:600px;margin:-44px auto 0;padding:0 16px 40px}
+.card{background:var(--card);border-radius:22px;padding:clamp(18px,4vw,28px);box-shadow:0 8px 28px rgba(18,64,224,.12);margin-bottom:16px}
+.card h2{font-size:clamp(24px,5vw,32px);margin-bottom:8px}
+.lbl{color:var(--mute);font-size:14px;font-weight:600;margin:0 0 6px}
+.main{background:var(--co2);color:#fff;width:100%;font-weight:600;font-size:17px}
+.ghost{background:transparent;color:var(--co2);border:2px solid var(--line);width:100%;font-weight:600}
+.week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin:16px 0}
+.day{text-align:center;font-size:13px;color:var(--mute)}
+.day b{display:grid;place-items:center;height:36px;border-radius:10px;background:var(--bg);margin-top:4px;font-size:14px;color:var(--mute)}
+.day.on b{background:var(--hot);color:#fff}
+.day.hoy b{outline:2px solid var(--co2)}
+.cats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.cat{background:var(--bg);color:var(--ink);text-align:left;display:flex;flex-direction:column;gap:6px;padding:14px}
+.cat span{font-weight:600}
+.cat small{color:var(--mute);font-size:13px}
+.mini{height:6px;background:var(--line);border-radius:9px;overflow:hidden}.mini i{display:block;height:100%;background:var(--co2)}
+.q{font:600 clamp(20px,4.4vw,26px)/1.25 "Space Grotesk",sans-serif;margin:6px 0 18px}
+.opts{display:grid;gap:10px}
+.opt{background:var(--bg);color:var(--ink);text-align:left;border:2px solid transparent;display:flex;gap:12px;align-items:flex-start;line-height:1.4}
+.opt em{font-style:normal;font-weight:700;color:var(--co2);flex:none}
+.opt:not(:disabled):hover{border-color:var(--co2)}
+.opt.ok{background:var(--okbg);border-color:var(--ok)}
+.opt.bad{background:var(--badbg);border-color:var(--bad)}
+.opt:disabled{cursor:default}
+.exp{margin-top:16px;padding:14px 16px;border-radius:14px;background:var(--bg)}
+.exp b{display:block;margin-bottom:2px}
+.exp.ok b{color:var(--ok)}.exp.bad b{color:var(--bad)}
+.prog{display:flex;gap:6px;margin-bottom:12px}.prog i{flex:1;height:6px;border-radius:9px;background:var(--line)}.prog i.d{background:var(--co2)}
+.row{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}.row>*{flex:1 1 180px}
+.score{font-size:clamp(56px,14vw,88px);color:var(--co2)}
+.vs{display:grid;gap:8px;margin:18px 0}
+.vs div{display:grid;grid-template-columns:110px minmax(0,1fr) 44px;align-items:center;gap:10px;font-size:15px}
+.vs s{display:block;height:14px;border-radius:9px;background:var(--line);text-decoration:none;overflow:hidden}.vs s i{display:block;height:100%;background:var(--co2)}
+.vs div:nth-child(2) s i{background:var(--mute)}
+.share{background:var(--co);color:#fff;border-radius:18px;padding:20px;margin:14px 0}
+.share .big{font-size:22px}
+.share p{margin:6px 0 0;font-size:20px;letter-spacing:2px}
+.note{color:var(--mute);font-size:13px;margin:8px 0 0}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;font-size:14px;opacity:0;transition:opacity .3s;pointer-events:none}
+.toast.on{opacity:1}
+footer{max-width:600px;margin:0 auto;padding:0 16px 40px;color:var(--mute);font-size:13px}
+footer button{min-height:44px;background:transparent;color:var(--co2);padding:8px 10px;font-size:14px;text-decoration:underline}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="bar">
+    <span class="brand">Retos de IA</span>
+    <span class="pill" title="Racha de días seguidos"><svg class="flame" viewBox="0 0 16 18"><path d="M8 0c1 4 6 6 6 11a6 6 0 0 1-12 0c0-3 2-4 2-7 2 1 3 3 3 4 1-2 1-5 1-8z" fill="#ff5a1f"/><path d="M8 9c.6 2 3 3 3 5a3 3 0 0 1-6 0c0-1.5 1-2 1.5-3.5.8.6 1.2 1.3 1.2 2C8.3 11.6 8.4 10.3 8 9z" fill="#ffd23f"/></svg><span id="racha">0</span> días</span>
+    <span class="pill"><span id="pts">0</span> pts</span>
+  </div>
+  <div class="lvl">
+    <small id="nivNum">Nivel 1</small>
+    <h1 id="nivNom">Curioso</h1>
+    <div class="xp"><i id="xpBar" style="width:0"></i></div>
+    <small id="xpTxt">Cargando…</small>
+  </div>
+</header>
+<main id="app"><div class="card">Cargando retos…</div></main>
+<footer>
+  <p>Prototipo para revisión. El nombre "Retos de IA" es provisional. El progreso se guarda solo en este navegador.</p>
+  <button id="sim" type="button">Modo prueba: pasar al día siguiente</button>
+  <button id="reset" type="button">Borrar mi progreso</button>
+</footer>
+<div class="toast" id="toast"></div>
+<script>
+{
+const NIVELES=[["Curioso",0],["Explorador",60],["Practicante",150],["Experto",300],["Maestro de la IA",500]];
+const ACIERTO_ESPERADO={1:.78,2:.58,3:.38}; // promedio estimado hasta tener datos reales
+const KEY="retosIA.v1";
+const app=document.getElementById("app");
+let D=null, S=load(), ronda=null;
+
+function load(){try{return Object.assign(base(),JSON.parse(localStorage.getItem(KEY))||{})}catch(e){return base()}}
+function base(){return{xp:0,racha:0,ultimo:null,dias:[],nivelado:false,inicio:null,hechos:{},offset:0,hoyRes:null}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function fecha(off=0){const d=new Date();d.setDate(d.getDate()+S.offset+off);return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
+function semilla(str){let h=2166136261;for(const c of str)h=Math.imul(h^c.charCodeAt(0),16777619);return()=>((h=Math.imul(h^h>>>15,2246822507),h^=h>>>13,(h>>>0)/4294967296))}
+function mezclar(a,r){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function nivel(){let i=0;NIVELES.forEach((n,k)=>{if(S.xp>=n[1])i=k});return i}
+function toast(t){const e=document.getElementById("toast");e.textContent=t;e.classList.add("on");setTimeout(()=>e.classList.remove("on"),2200)}
+
+function cabecera(){
+  const i=nivel(),[nom,min]=NIVELES[i],sig=NIVELES[i+1];
+  document.getElementById("racha").textContent=rachaVigente();
+  document.getElementById("pts").textContent=S.xp;
+  document.getElementById("nivNum").textContent="Nivel "+(i+1);
+  document.getElementById("nivNom").textContent=nom;
+  document.getElementById("xpBar").style.width=sig?((S.xp-min)/(sig[1]-min)*100)+"%":"100%";
+  document.getElementById("xpTxt").textContent=sig?`${sig[1]-S.xp} pts para ${sig[0]}`:"Nivel máximo";
+}
+function rachaVigente(){return(S.ultimo===fecha()||S.ultimo===fecha(-1))?S.racha:0}
+
+function retosDelDia(){
+  const r=semilla("dia"+fecha()), nv=Math.min(3,1+Math.floor(nivel()/2)+(S.inicio==="avanzado"?1:0));
+  const pool=mezclar(D.retos,r);
+  const pref=pool.filter(x=>!S.hechos[x.id]&&x.nivel<=nv);
+  const sel=(pref.length>=3?pref:pool).slice(0,3);
+  return sel;
+}
+function testNivel(){return D.categorias.map((c,i)=>D.retos.filter(x=>x.cat===c.id&&x.nivel===[1,2,2,3][i])[0]).concat(D.retos.filter(x=>x.nivel===3&&x.cat!=="falsos")[0]).slice(0,5)}
+
+function home(){
+  cabecera();
+  const hoy=fecha(), hecho=S.hoyRes&&S.hoyRes.dia===hoy;
+  const dias=[...Array(7)].map((_,k)=>{const f=fecha(k-6);const d=new Date(f+"T12:00");return`<div class="day${S.dias.includes(f)?" on":""}${k===6?" hoy":""}">${"DLMMJVS"[d.getDay()]}<b>${d.getDate()}</b></div>`}).join("");
+  const cats=D.categorias.map(c=>{const t=D.retos.filter(x=>x.cat===c.id),h=t.filter(x=>S.hechos[x.id]).length;return`<button class="cat" data-cat="${esc(c.id)}"><span>${esc(c.nombre)}</span><small>${h} de ${t.length} retos</small><div class="mini"><i style="width:${h/t.length*100}%"></i></div></button>`}).join("");
+  app.innerHTML=(S.nivelado?"":`<div class="card"><p class="lbl">Empieza aquí · 2 minutos</p><h2>Descubre tu nivel de IA</h2><p>5 preguntas para saber dónde estás y darte retos a tu medida.</p><button class="main" id="goTest">Hacer el test de nivel</button></div>`)+
+  `<div class="card"><p class="lbl">Reto del día · ${new Date(hoy+"T12:00").toLocaleDateString("es",{weekday:"long",day:"numeric",month:"long"})}</p>
+  <h2>${hecho?`Hoy: ${S.hoyRes.ok} de 3`:"3 preguntas, 1 minuto"}</h2>
+  <p>${hecho?"Vuelve mañana para no perder tu racha.":rachaVigente()?`Llevas ${rachaVigente()} ${rachaVigente()===1?"día":"días"} seguidos. Juega hoy para mantener la racha.`:"Juega hoy y empieza tu racha."}</p>
+  <div class="week">${dias}</div>
+  ${hecho?`<button class="ghost" id="verRes">Ver mi resultado y compartir</button>`:`<button class="main" id="goDia">Jugar el reto de hoy</button>`}</div>
+  <div class="card"><p class="lbl">Practica por tema</p><div class="cats">${cats}</div></div>`;
+  const on=(id,f)=>{const e=document.getElementById(id);if(e)e.onclick=f};
+  on("goTest",()=>empezar("test",testNivel(),"Test de nivel"));
+  on("goDia",()=>empezar("dia",retosDelDia(),"Reto del día"));
+  on("verRes",()=>resultado(S.hoyRes));
+  app.querySelectorAll("[data-cat]").forEach(b=>b.onclick=()=>{const c=D.categorias.find(x=>x.id===b.dataset.cat);empezar("tema",D.retos.filter(x=>x.cat===c.id).sort((a,b)=>a.nivel-b.nivel),c.nombre)});
+  scrollTo(0,0);
+}
+
+function empezar(tipo,lista,titulo){ronda={tipo,lista,titulo,i:0,res:[]};pregunta()}
+function pregunta(){
+  const R=ronda,q=R.lista[R.i],r=semilla(q.id+fecha());
+  const orden=mezclar(q.opciones.map((t,k)=>k),r);
+  app.innerHTML=`<div class="card"><div class="prog">${R.lista.map((_,k)=>`<i class="${k<R.i?"d":""}"></i>`).join("")}</div>
+  <p class="lbl">${esc(R.titulo)} · ${R.i+1} de ${R.lista.length} · ${["","Básico","Intermedio","Avanzado"][q.nivel]}</p>
+  <p class="q">${esc(q.pregunta)}</p>
+  <div class="opts">${orden.map((k,n)=>`<button class="opt" data-k="${k}"><em>${"ABC"[n]}</em><span>${esc(q.opciones[k])}</span></button>`).join("")}</div><div id="fb"></div></div>`;
+  app.querySelectorAll(".opt").forEach(b=>b.onclick=()=>responder(q,+b.dataset.k));
+  scrollTo(0,0);
+}
+function responder(q,k){
+  const ok=k===q.correcta;
+  ronda.res.push(ok);
+  app.querySelectorAll(".opt").forEach(b=>{b.disabled=true;const v=+b.dataset.k;if(v===q.correcta)b.classList.add("ok");else if(v===k)b.classList.add("bad")});
+  if(ok){S.xp+=10*q.nivel}
+  S.hechos[q.id]=S.hechos[q.id]||ok;save();cabecera();
+  const ult=ronda.i===ronda.lista.length-1;
+  document.getElementById("fb").innerHTML=`<div class="exp ${ok?"ok":"bad"}"><b>${ok?`¡Correcto! +${10*q.nivel} pts`:"Casi. La respuesta era la marcada en verde."}</b>${esc(q.explicacion||"")}</div><div class="row"><button class="main" id="sig">${ult?"Ver resultado":"Siguiente"}</button></div>`;
+  document.getElementById("sig").onclick=()=>{if(ult)terminar();else{ronda.i++;pregunta()}};
+  document.getElementById("sig").focus();
+}
+function terminar(){
+  const R=ronda,ok=R.res.filter(Boolean).length,n=R.lista.length;
+  const prom=R.lista.reduce((s,q)=>s+ACIERTO_ESPERADO[q.nivel],0);
+  const res={tipo:R.tipo,titulo:R.titulo,ok,n,prom,marcas:R.res,dia:fecha()};
+  if(R.tipo==="dia"){
+    const hoy=fecha();
+    if(S.ultimo!==hoy){S.racha=S.ultimo===fecha(-1)?S.racha+1:1;S.ultimo=hoy;S.dias.push(hoy);S.xp+=5}
+    S.hoyRes=res;
+  }
+  if(R.tipo==="test"){S.nivelado=true;S.inicio=ok<=2?"básico":ok<=4?"intermedio":"avanzado";res.inicio=S.inicio}
+  save();resultado(res);
+}
+function resultado(res){
+  cabecera();
+  const pct=x=>x/res.n*100;
+  const sq=res.marcas.map(m=>m?"🟩":"🟥").join("");
+  const texto=res.tipo==="test"?`Mi nivel de IA: ${res.inicio} (${res.ok}/${res.n}). ¿Y el tuyo?`:`${res.titulo}: ${res.ok}/${res.n} ${sq}${res.tipo==="dia"?` · racha ${rachaVigente()} días`:""}. ¿Me ganas?`;
+  const enlace=location.href.split("#")[0];
+  const msg={0:"Hoy toca aprender: mira las explicaciones.",1:"Buen intento, mañana sale mejor."}[res.ok]||(res.ok===res.n?"¡Perfecto! Estás por encima del promedio.":"¡Bien! Vas por buen camino.");
+  app.innerHTML=`<div class="card"><p class="lbl">${esc(res.titulo)} · resultado</p>
+  <div class="big score">${res.ok}<span style="font-size:.4em;color:var(--mute)"> de ${res.n}</span></div>
+  <h2>${res.tipo==="test"?`Tu nivel: ${esc(res.inicio)}`:msg}</h2>
+  ${res.tipo==="test"?`<p>Tus retos diarios se ajustan a este nivel.</p>`:""}
+  <div class="vs"><div><span>Tú</span><s><i style="width:${pct(res.ok)}%"></i></s><b>${res.ok}</b></div><div><span>Promedio</span><s><i style="width:${pct(res.prom)}%"></i></s><b>${res.prom.toFixed(1)}</b></div></div>
+  <p class="note">Promedio estimado por dificultad. En la versión publicada saldrá de los resultados reales de los jugadores.</p>
+  <div class="share"><div class="big">Retos de IA</div><p>${esc(sq)}</p><div style="margin-top:8px">${esc(texto)}</div></div>
+  <div class="row"><button class="main" id="copiar">Compartir resultado</button><button class="ghost" id="volver">Volver al inicio</button></div></div>`;
+  document.getElementById("volver").onclick=home;
+  document.getElementById("copiar").onclick=async()=>{
+    const t=texto+"\n"+enlace;
+    try{if(navigator.share){await navigator.share({text:t});return}}catch(e){}
+    try{await navigator.clipboard.writeText(t);toast("Copiado. Pégalo en WhatsApp o en tus historias.")}catch(e){toast("No se pudo copiar en esta vista.")}
+  };
+  scrollTo(0,0);
+}
+
+document.getElementById("sim").onclick=()=>{S.offset++;save();home();toast("Ahora es "+fecha())};
+document.getElementById("reset").onclick=()=>{S=base();save();home();toast("Progreso borrado")};
+
+fetch("retos.json").then(r=>r.json()).then(j=>{D=j;home()}).catch(()=>{app.innerHTML='<div class="card">No se pudieron cargar los retos.</div>'});
+}
+</script>
+</body>
+</html>
