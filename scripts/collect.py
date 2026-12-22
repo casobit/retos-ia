@@ -1,14 +1,14 @@
 #!/usr/bin/env python3
 """Recolector diario de métricas de la página de retos.
 Las estadísticas de Instagram NO se recolectan aquí: las guarda publicar/ig.py
-(flujo "Instagram") en publicar/estadisticas.json y el panel las lee de ahí. Cada conector se activa solo si existen sus claves
+(flujo "Instagram") en publicar/estadisticas.enc.json (cifradas) y el panel las lee de ahí. Cada conector se activa solo si existen sus claves
 (variables de entorno / secretos de GitHub). Si falta una, se omite sin error.
-Escribe filas nuevas (formato: date,network,account,content_id,metric,value) en panel/data/metrics.csv."""
-import os, json, csv, datetime, urllib.request, urllib.parse
+Guarda filas [date, network, account, content_id, metric, value] cifradas en panel/data/web.enc.json."""
+import os, sys, json, datetime, urllib.request, urllib.parse
 
-CSV = os.path.join(os.path.dirname(__file__), "..", "panel", "data", "metrics.csv")
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+DATOS = os.path.join(os.path.dirname(__file__), "..", "panel", "data", "web.enc.json")
 HOY = datetime.date.today().isoformat()
-FIELDS = ["date", "network", "account", "content_id", "metric", "value"]
 
 def get(url, data=None, headers=None):
     req = urllib.request.Request(url, data=data, headers=headers or {})
@@ -32,21 +32,24 @@ def cloudflare():
 CONECTORES = [cloudflare]
 
 def main():
-    existentes = set()
-    if os.path.exists(CSV):
-        with open(CSV, newline="") as f:
-            existentes = {tuple(r[:5]) for r in list(csv.reader(f))[1:]}
+    import cifrado
+    if not cifrado.clave():
+        print("Falta el secreto PANEL_CLAVE: no se guardan métricas (nunca se guardan sin cifrar).")
+        return
+    filas = cifrado.leer(DATOS, [])
+    existentes = {tuple(map(str, r[:5])) for r in filas}
     nuevas = []
     for c in CONECTORES:
         try:
-            filas = c()
-            print(f"{c.__name__}: {len(filas)} filas")
-            nuevas += [r for r in filas if tuple(map(str, r[:5])) not in existentes]
+            res = c()
+            nuevas += [r for r in res if tuple(map(str, r[:5])) not in existentes]
+            print(f"{c.__name__}: ok")  # sin cifras: los registros de Actions son públicos
         except Exception as e:
-            print(f"{c.__name__}: ERROR {e}")
-    with open(CSV, "a", newline="") as f:
-        csv.writer(f, lineterminator="\n").writerows(nuevas)
-    print(f"{len(nuevas)} filas nuevas")
+            print(f"{c.__name__}: ERROR {type(e).__name__}")
+    if nuevas:
+        cifrado.guardar(DATOS, filas + nuevas)
+    print("Guardado (cifrado)." if nuevas else "Nada nuevo.")
+
 
 if __name__ == "__main__":
     main()
