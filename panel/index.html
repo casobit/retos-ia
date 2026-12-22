@@ -21,6 +21,11 @@ svg{width:100%;height:auto;display:block}
 <h1>Panel de métricas</h1>
 <div class="mute" id="sub">Cargando…</div>
 <div id="demo"></div>
+<form id="lock" class="empty" hidden><h2>Panel privado</h2><p>Escribe la clave del panel.</p>
+<p><input id="pw" type="password" autocomplete="current-password" aria-label="Clave" style="font:inherit;padding:10px;border-radius:10px;border:1px solid var(--line);width:100%;max-width:340px;background:var(--card);color:var(--ink)"></p>
+<p><label><input id="rec" type="checkbox"> Recordar en este dispositivo</label></p>
+<p><button style="font:inherit;padding:10px 18px;border-radius:10px;border:0;background:var(--co);color:#fff;cursor:pointer">Abrir</button> <span id="pwmsg" class="mute"></span></p>
+<p class="mute"><a href="?demo">Ver un ejemplo sin clave</a></p></form>
 <div id="empty"></div>
 <div id="full">
 <div class="filters"><select id="fNet" aria-label="Red"></select><select id="fAcc" aria-label="Cuenta"></select></div>
@@ -30,14 +35,21 @@ svg{width:100%;height:auto;display:block}
 <p class="mute">Las visitas y los retos iniciados son de la página completa; no se pueden asignar a un reel concreto todavía.</p></div>
 <div class="card"><h2>Mejores reels</h2><div style="overflow-x:auto"><table id="tbl"></table></div></div>
 </div>
-<p class="mute">Instagram: <code>publicar/estadisticas.json</code> (flujo "Instagram", cada mañana). Página de retos: <code>panel/data/metrics.csv</code>. Una cuenta o red nueva aparece sola cuando llegan sus datos.</p>
+<p class="mute">Los datos se guardan cifrados y solo se ven con la clave del panel. Se actualizan cada mañana. Una cuenta o red nueva aparece sola cuando llegan sus datos.</p>
 <script>
 const $=id=>document.getElementById(id),fmt=n=>Math.round(n).toLocaleString("es-PE");
 const esc=t=>String(t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"})[c]);
 let CFG,ROWS=[],META={};
 function parse(t){const L=t.trim().split(/\r?\n/).slice(1).filter(Boolean);return L.map(l=>{const c=l.split(",");return{date:c[0],network:c[1],account:c[2],id:c[3],metric:c[4],value:+c[5]}})}
 async function txt(u){try{const r=await fetch(u);return r.ok?await r.text():""}catch(e){return""}}
-// Estadísticas que guarda el flujo "Instagram" (publicar/estadisticas.json) -> filas del panel
+// Descifra archivos de scripts/cifrado.py (AES-GCM, clave PBKDF2-SHA256)
+const b64=x=>Uint8Array.from(atob(x),c=>c.charCodeAt(0));
+async function descifrar(f,pw){const base=await crypto.subtle.importKey("raw",new TextEncoder().encode(pw),"PBKDF2",false,["deriveKey"]);
+ const k=await crypto.subtle.deriveKey({name:"PBKDF2",hash:"SHA-256",salt:b64(f.sal),iterations:f.iter},base,{name:"AES-GCM",length:256},false,["decrypt"]);
+ return JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:"AES-GCM",iv:b64(f.iv)},k,b64(f.datos))))}
+function pedirClave(){return new Promise(ok=>{$("full").hidden=true;$("lock").hidden=false;$("sub").textContent="";
+ $("lock").onsubmit=e=>{e.preventDefault();$("pwmsg").textContent="Abriendo…";ok({pw:$("pw").value,rec:$("rec").checked})};$("pw").focus()})}
+// Estadísticas que guarda el flujo "Instagram" (publicar/estadisticas.enc.json) -> filas del panel
 function desdeInstagram(j){const out=[],M={like_count:"likes",comments_count:"comments",views:"views",reach:"reach",saved:"saves",shares:"shares"};
  for(const cuenta in j)for(const fecha in j[cuenta]){const d=j[cuenta][fecha];
   if(d.seguidores!=null)out.push({date:fecha,network:"instagram",account:cuenta,id:"",metric:"followers",value:+d.seguidores});
@@ -49,8 +61,15 @@ async function init(){
  const demo=new URLSearchParams(location.search).has("demo");
  let rows;
  if(demo){rows=parse(await txt("data/demo.csv"))}
- else{const ig=await txt("../publicar/estadisticas.json?"+Date.now());
-  rows=[...(ig?desdeInstagram(JSON.parse(ig)):[]),...parse(await txt("data/metrics.csv?"+Date.now())||"h")]}
+ else{const ig=await txt("../publicar/estadisticas.enc.json?"+Date.now()),web=await txt("data/web.enc.json?"+Date.now());
+  let igD={},webD=[];
+  if(ig||web){let pw=localStorage.getItem("panelClave");
+   for(;;){let rec=false;if(!pw)({pw,rec}=await pedirClave());
+    try{if(ig)igD=await descifrar(JSON.parse(ig),pw);if(web)webD=await descifrar(JSON.parse(web),pw);
+     if(rec)localStorage.setItem("panelClave",pw);break}
+    catch(e){localStorage.removeItem("panelClave");pw=null;$("pwmsg").textContent="Clave incorrecta. Prueba de nuevo.";$("pw").value=""}}
+   $("lock").hidden=true;$("full").hidden=false}
+  rows=[...desdeInstagram(igD),...webD.map(c=>({date:c[0],network:c[1],account:c[2],id:c[3],metric:c[4],value:+c[5]}))]}
  ROWS=rows;
  if(demo)$("demo").innerHTML='<div class="demo">Datos de ejemplo, no son reales. <a href="./">Volver al panel real</a></div>';
  if(!demo&&!rows.some(r=>r.id)){vacio(rows);return}
@@ -64,7 +83,7 @@ function vacio(rows){
  const cuentas=[...new Set(f.map(r=>r.account))].map(c=>{const v=f.filter(r=>r.account===c&&r.date===last)[0];return`@${c}${v?" ("+fmt(v.value)+" seguidores)":""}`});
  $("sub").textContent=last?"Último dato: "+last:"Sin datos todavía";
  $("empty").innerHTML=`<div class="empty"><h2>Todavía no hay reels publicados</h2>
- <p>${cuentas.length?"Instagram ya está conectado: "+cuentas.join(", ")+".":"Instagram se conecta solo cuando el flujo de estadísticas corra por primera vez."}
+ <p>${cuentas.length?"Instagram ya está conectado: "+cuentas.join(", ")+".":"Las estadísticas de Instagram se guardan cifradas cada mañana, desde que la clave del panel esté en GitHub."}
  Cuando salga el primer reel, sus vistas, comentarios y guardados aparecen aquí a la mañana siguiente.</p>
  <p class="mute">Visitas a la página: ${rows.some(r=>r.metric==="page_visits")?"conectadas.":"pendiente de activar el contador gratis."}</p>
  <p><a href="?demo">Ver cómo se verá, con datos de ejemplo</a></p></div>`;

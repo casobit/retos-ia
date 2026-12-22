@@ -21,7 +21,7 @@ API = "https://graph.facebook.com/" + os.environ.get("GRAPH_VERSION", "v25.0")
 AQUI = Path(__file__).parent
 CUENTAS = json.loads((AQUI / "cuentas.json").read_text(encoding="utf-8"))
 COLA = AQUI / "cola.json"
-STATS = AQUI / "estadisticas.json"
+STATS = AQUI / "estadisticas.enc.json"  # cifrado con PANEL_CLAVE (ver scripts/cifrado.py)
 PAGINA = os.environ.get("PAGINA", "https://sebastianpenaap.github.io/retos-ia/")
 TOKEN = os.environ.get("IG_TOKEN", "")
 
@@ -45,7 +45,7 @@ def llamar(metodo, ruta, **params):
 def revisar():
     for nombre, c in CUENTAS.items():
         r = llamar("GET", c["ig_id"], fields="username,followers_count,media_count")
-        print(f"OK {nombre}: @{r['username']} | seguidores {r.get('followers_count')} | publicaciones {r.get('media_count')}")
+        print(f"OK {nombre}: @{r['username']} conectada")  # sin cifras: los registros de Actions son públicos
         lim = llamar("GET", f"{c['ig_id']}/content_publishing_limit", fields="quota_usage,config")
         print("   Límite de publicaciones (24 h):", json.dumps(lim.get("data", lim), ensure_ascii=False))
 
@@ -88,8 +88,13 @@ def publicar():
 
 
 def estadisticas():
+    sys.path.insert(0, str(AQUI.parent / "scripts"))
+    import cifrado
+    if not cifrado.clave():
+        print("Falta el secreto PANEL_CLAVE: no se guardan estadísticas (nunca se guardan sin cifrar).")
+        return
     hoy = datetime.now(timezone.utc).date().isoformat()
-    datos = json.loads(STATS.read_text(encoding="utf-8")) if STATS.exists() else {}
+    datos = cifrado.leer(STATS, {})
     for nombre, c in CUENTAS.items():
         cuenta = llamar("GET", c["ig_id"], fields="username,followers_count")
         medios = llamar("GET", f"{c['ig_id']}/media", fields="id,caption,media_product_type,permalink,timestamp,like_count,comments_count", limit=50)
@@ -105,8 +110,8 @@ def estadisticas():
                 fila["error"] = str(e)[:200]
             reels.append(fila)
         datos.setdefault(nombre, {})[hoy] = {"seguidores": cuenta.get("followers_count"), "reels": reels}
-        print(f"{nombre}: {len(reels)} publicaciones, {cuenta.get('followers_count')} seguidores")
-    STATS.write_text(json.dumps(datos, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        print(f"{nombre}: estadísticas guardadas (cifradas)")
+    cifrado.guardar(STATS, datos)
 
 
 if __name__ == "__main__":
