@@ -37,8 +37,15 @@ BUSQUEDAS = [
 ]
 DIAS = 7
 MAX_SEGUNDOS = 180   # Shorts: hasta 3 minutos
-TEMA_IA = re.compile(r"(?<![\w])(ia|ai|i\.a\.|inteligencia artificial|chat ?gpt|openai|gemini|claude|grok|copilot|"
-                     r"deepfakes?|midjourney|sora|veo ?\d?|nano banana|llm|robots?|chatbots?|agentes? de ia)(?![\w])", re.I)
+TEMA_IA = re.compile(r"(?<![\w])(inteligencia artificial|chat ?gpt|openai|gemini|claude|grok|copilot|deepfakes?|"
+                     r"midjourney|nano banana|chatbots?|agentes? de ia)(?![\w])", re.I)
+SIGLA_IA = re.compile(r"(?<![\w])(IA|AI|I\.A\.)(?![\w])")  # en mayúsculas: "ia" suelto es otra palabra
+
+
+def es_de_ia(texto):
+    return bool(TEMA_IA.search(texto) or SIGLA_IA.search(texto))
+
+
 TOP = 15             # cuántos van al resumen
 VER = 3              # cuántos "mira" Gemini (video completo)
 
@@ -84,8 +91,7 @@ def buscar_youtube(clave):
                 continue
             if not dur or dur > MAX_SEGUNDOS:
                 continue
-            texto_tema = " ".join([sn["title"], sn.get("description", "")[:500], " ".join(sn.get("tags", []))])
-            if not TEMA_IA.search(texto_tema):
+            if not es_de_ia(sn["title"] + " " + sn.get("description", "")[:200]):
                 continue  # la búsqueda "IA" trae fútbol, perfumes, etc.
             pub = datetime.fromisoformat(sn["publishedAt"].replace("Z", "+00:00"))
             dias = max((datetime.now(timezone.utc) - pub).total_seconds() / 86400, 0.25)
