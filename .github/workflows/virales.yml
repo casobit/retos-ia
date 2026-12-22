@@ -2,7 +2,6 @@ name: Reels virales
 on:
   schedule: [{cron: "0 12 * * 1"}]   # lunes 7:00 a. m. Lima
   workflow_dispatch:
-  push: {branches: [claude/project-thread-cmzb51]}   # PRUEBA: se quita antes de fusionar
 permissions:
   contents: write
 concurrency:

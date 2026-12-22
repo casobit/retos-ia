@@ -128,7 +128,7 @@ def instagram(token):
                 continue
             reels.append({
                 "cuenta": u, "seguidores": bd.get("followers_count", 0), "url": m["permalink"],
-                "texto": (m.get("caption") or "").split("\n")[0][:80], "publicado": m["timestamp"][:10],
+                "texto": " ".join((m.get("caption") or "").split())[:90], "publicado": m["timestamp"][:10],
                 "vistas": int(m.get("view_count") or 0), "likes": int(m.get("like_count") or 0),
                 "comentarios": int(m.get("comments_count") or 0),
             })
@@ -189,7 +189,12 @@ def analizar(clave, videos, reels_ig=()):
                    for r in reels_ig[:10])
     if ig:
         lista += "\n\nY los reels con más vistas de cuentas de Instagram que seguimos:\n" + ig
+    hechos_f = SALIDA / "ya-hechos.txt"
+    hechos = [l for l in hechos_f.read_text(encoding="utf-8").splitlines() if l.strip() and not l.startswith("#")] \
+        if hechos_f.exists() else []
     pedido = f"""{ESTILO}
+
+Temas que YA tienen reel (no los repitas): {"; ".join(hechos) or "ninguno"}.
 
 Estos son los Shorts de IA en español con más vistas de los últimos {DIAS} días:
 {lista}
