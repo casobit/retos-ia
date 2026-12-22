@@ -37,6 +37,8 @@ BUSQUEDAS = [
 ]
 DIAS = 7
 MAX_SEGUNDOS = 180   # Shorts: hasta 3 minutos
+TEMA_IA = re.compile(r"(?<![\w])(ia|ai|i\.a\.|inteligencia artificial|chat ?gpt|openai|gemini|claude|grok|copilot|"
+                     r"deepfakes?|midjourney|sora|veo ?\d?|nano banana|llm|robots?|chatbots?|agentes? de ia)(?![\w])", re.I)
 TOP = 15             # cuántos van al resumen
 VER = 3              # cuántos "mira" Gemini (video completo)
 
@@ -82,6 +84,9 @@ def buscar_youtube(clave):
                 continue
             if not dur or dur > MAX_SEGUNDOS:
                 continue
+            texto_tema = " ".join([sn["title"], sn.get("description", "")[:500], " ".join(sn.get("tags", []))])
+            if not TEMA_IA.search(texto_tema):
+                continue  # la búsqueda "IA" trae fútbol, perfumes, etc.
             pub = datetime.fromisoformat(sn["publishedAt"].replace("Z", "+00:00"))
             dias = max((datetime.now(timezone.utc) - pub).total_seconds() / 86400, 0.25)
             vistas = int(st.get("viewCount", 0))
@@ -225,7 +230,7 @@ def informe(videos, analisis, nota="", reels_ig=(), errores_ig=()):
 Shorts de IA en español con más vistas en YouTube, publicados en los últimos {DIAS} días.
 Para aprobar ideas, responde en el chat con sus números (por ejemplo: "aprobadas 1 y 4").
 {nota}
-{analisis or "_Análisis no disponible esta semana (falta la clave de Gemini o no respondió)._"}
+{analisis}
 
 ## Los más vistos
 
@@ -265,11 +270,14 @@ def main():
     reels_ig, errores_ig = instagram(os.environ["IG_TOKEN"]) if os.environ.get("IG_TOKEN") else ([], [])
     clave_g = os.environ.get("GEMINI_API_KEY", "")
     analisis = ""
-    if (videos or reels_ig) and (clave_g or os.environ.get("GEMINI_SIN_CLAVE")):
+    if not (clave_g or os.environ.get("GEMINI_SIN_CLAVE")):
+        analisis = "_Sin ideas esta semana: falta la clave de Gemini (secreto GEMINI_API_KEY)._"
+    elif videos or reels_ig:
         try:
             analisis = analizar(clave_g, videos, reels_ig)
         except RuntimeError as e:
-            print("Gemini no respondió:", e)
+            print("Gemini no respondió:", str(e)[:120])
+            analisis = "_Sin ideas esta semana: Gemini no respondió (se reintenta el próximo lunes)._"
     informe(videos, analisis, nota, reels_ig, errores_ig)
 
 if __name__ == "__main__":
