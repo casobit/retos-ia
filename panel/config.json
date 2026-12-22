@@ -2,5 +2,6 @@
   "titulo": "Panel de métricas",
   "redes": {"instagram": "Instagram", "youtube": "YouTube Shorts", "tiktok": "TikTok", "web": "Página de retos"},
   "acumuladas": ["views", "likes", "comments", "shares", "saves", "reach"],
+  "niveles": ["followers"],
   "diarias": ["page_visits", "challenges_started", "sales"]
 }

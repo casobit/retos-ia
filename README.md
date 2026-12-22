@@ -10,4 +10,7 @@ Página de retos diarios sobre inteligencia artificial, en español.
 Se publica gratis con GitHub Pages desde la rama `main`.
 
 ## Panel de métricas
-`panel/index.html` (en `/panel/` del sitio) junta métricas de reels y de la página. `scripts/collect.py` las recolecta cada día con GitHub Actions (`.github/workflows/metricas.yml`). Cada conector se activa solo si existen sus secretos: `IG_TOKEN`, `IG_USER_ID` (Instagram) y `CF_API_TOKEN`, `CF_ACCOUNT_ID`, `CF_SITE_TAG` (Cloudflare Web Analytics). Mientras no haya datos reales, el panel muestra datos de ejemplo (`panel/data/demo.csv`).
+`panel/index.html` (en `/panel/` del sitio) junta todas las métricas en una página:
+- **Instagram**: lee `publicar/estadisticas.json`, que guarda cada mañana el flujo "Instagram" (`publicar/ig.py`). No hay un segundo recolector de Instagram.
+- **Página de retos**: `scripts/collect.py` (flujo "Métricas de la página") guarda las visitas diarias en `panel/data/metrics.csv` si existen los secretos `CF_API_TOKEN`, `CF_ACCOUNT_ID` y `CF_SITE_TAG` (Cloudflare Web Analytics, gratis). Sin ellos no hace nada.
+- Sin reels publicados, el panel lo indica. `panel/?demo` muestra cómo se verá con datos de ejemplo (`panel/data/demo.csv`).

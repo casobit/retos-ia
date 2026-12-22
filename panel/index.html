@@ -11,6 +11,8 @@ main{max-width:980px;margin:0 auto;padding:20px 16px 48px}h1{font-size:26px;marg
 .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:16px}
 .kpi{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px}.kpi b{display:block;font-size:28px}
 .up{color:var(--ok)}.down{color:var(--bad)}
+.empty{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin-top:16px}.empty a{color:var(--co)}
+td a{color:var(--co)}
 .funnel div{display:flex;align-items:center;gap:10px;margin:8px 0}.funnel span.l{width:150px;flex:none}
 .funnel i{display:block;height:22px;background:var(--co);border-radius:6px;min-width:3px}
 table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line)}td.n,th.n{text-align:right}
@@ -19,26 +21,53 @@ svg{width:100%;height:auto;display:block}
 <h1>Panel de métricas</h1>
 <div class="mute" id="sub">Cargando…</div>
 <div id="demo"></div>
+<div id="empty"></div>
+<div id="full">
 <div class="filters"><select id="fNet" aria-label="Red"></select><select id="fAcc" aria-label="Cuenta"></select></div>
 <div class="kpis" id="kpis"></div>
 <div class="card"><h2>Vistas por día (reels)</h2><div id="chart"></div></div>
 <div class="card"><h2>Embudo de los últimos 7 días</h2><div class="funnel" id="funnel"></div>
 <p class="mute">Las visitas y los retos iniciados son de la página completa; no se pueden asignar a un reel concreto todavía.</p></div>
 <div class="card"><h2>Mejores reels</h2><div style="overflow-x:auto"><table id="tbl"></table></div></div>
-<p class="mute">Datos guardados en <code>panel/data/metrics.csv</code>, actualizados una vez al día. Una cuenta o red nueva aparece sola cuando llegan sus datos.</p>
+</div>
+<p class="mute">Instagram: <code>publicar/estadisticas.json</code> (flujo "Instagram", cada mañana). Página de retos: <code>panel/data/metrics.csv</code>. Una cuenta o red nueva aparece sola cuando llegan sus datos.</p>
 <script>
 const $=id=>document.getElementById(id),fmt=n=>Math.round(n).toLocaleString("es-PE");
-let CFG,ROWS=[];
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"})[c]);
+let CFG,ROWS=[],META={};
 function parse(t){const L=t.trim().split(/\r?\n/).slice(1).filter(Boolean);return L.map(l=>{const c=l.split(",");return{date:c[0],network:c[1],account:c[2],id:c[3],metric:c[4],value:+c[5]}})}
+async function txt(u){try{const r=await fetch(u);return r.ok?await r.text():""}catch(e){return""}}
+// Estadísticas que guarda el flujo "Instagram" (publicar/estadisticas.json) -> filas del panel
+function desdeInstagram(j){const out=[],M={like_count:"likes",comments_count:"comments",views:"views",reach:"reach",saved:"saves",shares:"shares"};
+ for(const cuenta in j)for(const fecha in j[cuenta]){const d=j[cuenta][fecha];
+  if(d.seguidores!=null)out.push({date:fecha,network:"instagram",account:cuenta,id:"",metric:"followers",value:+d.seguidores});
+  for(const r of d.reels||[]){META[r.id]={texto:r.texto,link:r.permalink};
+   for(const k in M)if(typeof r[k]==="number")out.push({date:fecha,network:"instagram",account:cuenta,id:r.id,metric:M[k],value:r[k]})}}
+ return out}
 async function init(){
  CFG=await (await fetch("config.json")).json();
- let rows=parse(await (await fetch("data/metrics.csv?"+Date.now())).text()),demo=false;
- if(!rows.length){rows=parse(await (await fetch("data/demo.csv")).text());demo=true}
+ const demo=new URLSearchParams(location.search).has("demo");
+ let rows;
+ if(demo){rows=parse(await txt("data/demo.csv"))}
+ else{const ig=await txt("../publicar/estadisticas.json?"+Date.now());
+  rows=[...(ig?desdeInstagram(JSON.parse(ig)):[]),...parse(await txt("data/metrics.csv?"+Date.now())||"h")]}
  ROWS=rows;
- if(demo)$("demo").innerHTML='<div class="demo">Datos de ejemplo: todavía no hay métricas reales. Se reemplazan solos con los primeros reels.</div>';
+ if(demo)$("demo").innerHTML='<div class="demo">Datos de ejemplo, no son reales. <a href="./">Volver al panel real</a></div>';
+ if(!demo&&!rows.some(r=>r.id)){vacio(rows);return}
  const nets=[...new Set(rows.map(r=>r.network))];
  $("fNet").innerHTML='<option value="">Todas las redes</option>'+nets.map(n=>`<option value="${n}">${CFG.redes[n]||n}</option>`).join("");
  $("fNet").onchange=()=>{accs();draw()};$("fAcc").onchange=draw;accs();draw();
+}
+function vacio(rows){
+ $("full").hidden=true;
+ const f=rows.filter(r=>r.metric==="followers"),last=f.map(r=>r.date).sort().pop();
+ const cuentas=[...new Set(f.map(r=>r.account))].map(c=>{const v=f.filter(r=>r.account===c&&r.date===last)[0];return`@${c}${v?" ("+fmt(v.value)+" seguidores)":""}`});
+ $("sub").textContent=last?"Último dato: "+last:"Sin datos todavía";
+ $("empty").innerHTML=`<div class="empty"><h2>Todavía no hay reels publicados</h2>
+ <p>${cuentas.length?"Instagram ya está conectado: "+cuentas.join(", ")+".":"Instagram se conecta solo cuando el flujo de estadísticas corra por primera vez."}
+ Cuando salga el primer reel, sus vistas, comentarios y guardados aparecen aquí a la mañana siguiente.</p>
+ <p class="mute">Visitas a la página: ${rows.some(r=>r.metric==="page_visits")?"conectadas.":"pendiente de activar el contador gratis."}</p>
+ <p><a href="?demo">Ver cómo se verá, con datos de ejemplo</a></p></div>`;
 }
 function accs(){const n=$("fNet").value,a=[...new Set(ROWS.filter(r=>!n||r.network===n).map(r=>r.account))];
  $("fAcc").innerHTML='<option value="">Todas las cuentas</option>'+a.map(x=>`<option>${x}</option>`).join("")}
@@ -56,8 +85,11 @@ function draw(){
  const day=(d,k)=>{const x=new Date(d+"T00:00:00Z");x.setUTCDate(x.getUTCDate()-k);return x.toISOString().slice(0,10)};
  const w1=[day(last||"2000-01-01",6),last],w0=[day(last||"2000-01-01",13),day(last||"2000-01-01",7)];
  const K=[["views","Vistas"],["comments","Comentarios"],["page_visits","Visitas a la página"],["challenges_started","Retos iniciados"]];
- $("kpis").innerHTML=K.map(([m,t])=>{const c=sum(m,...w1),p=sum(m,...w0),d=p?Math.round((c-p)/p*100):null;
-  return`<div class="kpi"><span class="mute">${t} (7 días)</span><b>${fmt(c)}</b><span class="${d>=0?"up":"down"}">${d===null?"sin semana previa":(d>=0?"▲ ":"▼ ")+Math.abs(d)+"% vs. semana anterior"}</span></div>`}).join("");
+ const fl=R.filter(r=>r.metric==="followers"),lvl=d=>{const by={};fl.filter(r=>r.date<=d).forEach(r=>{const k=r.network+r.account;if(!by[k]||by[k].date<=r.date)by[k]=r});return Object.values(by).reduce((s,r)=>s+r.value,0)};
+ const segK=fl.length?`<div class="kpi"><span class="mute">Seguidores</span><b>${fmt(lvl(last))}</b><span class="${!lvl(w0[1])?"mute":lvl(last)-lvl(w0[1])>=0?"up":"down"}">${lvl(w0[1])?(lvl(last)-lvl(w0[1])>=0?"+":"")+fmt(lvl(last)-lvl(w0[1]))+" en 7 días":"sin semana previa"}</span></div>`:"";
+ $("kpis").innerHTML=segK+K.map(([m,t])=>{const c=sum(m,...w1),p=sum(m,...w0),d=p?Math.round((c-p)/p*100):null;
+  if(!R.some(r=>r.metric===m))return`<div class="kpi"><span class="mute">${t} (7 días)</span><b>—</b><span class="mute">sin conectar</span></div>`;
+  return`<div class="kpi"><span class="mute">${t} (7 días)</span><b>${fmt(c)}</b><span class="${d===null?"mute":d>=0?"up":"down"}">${d===null?"sin semana previa":(d>=0?"▲ ":"▼ ")+Math.abs(d)+"% vs. semana anterior"}</span></div>`}).join("");
  // gráfico
  const v=dates.map(d=>(daily.views||{})[d]||0),mx=Math.max(1,...v),W=700,H=180,bw=W/Math.max(1,v.length);
  $("chart").innerHTML=`<svg viewBox="0 0 ${W} ${H+24}" role="img" aria-label="Vistas por día">`+v.map((x,i)=>`<rect x="${i*bw+2}" y="${H-x/mx*H}" width="${bw-4}" height="${x/mx*H}" rx="3" fill="var(--co)"><title>${dates[i]}: ${fmt(x)}</title></rect>`).join("")+
@@ -69,7 +101,7 @@ function draw(){
  const by={};for(const k in snap){const[ne,ac,id,m]=k.split("|");if(!id)continue;const ds=Object.keys(snap[k]).sort();(by[ne+"|"+ac+"|"+id]??={ne,ac,id})[m]=snap[k][ds[ds.length-1]]}
  const T=Object.values(by).sort((x,y)=>(y.views||0)-(x.views||0)).slice(0,10);
  $("tbl").innerHTML="<tr><th>Reel</th><th>Cuenta</th><th class=n>Vistas</th><th class=n>Comentarios</th><th class=n>Guardados</th><th class=n>Compartidos</th></tr>"+
-  T.map(x=>`<tr><td>${x.id}</td><td>${CFG.redes[x.ne]||x.ne} · ${x.ac}</td><td class=n>${fmt(x.views||0)}</td><td class=n>${fmt(x.comments||0)}</td><td class=n>${fmt(x.saves||0)}</td><td class=n>${fmt(x.shares||0)}</td></tr>`).join("");
+  T.map(x=>`<tr><td>${META[x.id]?`<a href="${META[x.id].link}" target="_blank" rel="noopener">${esc(META[x.id].texto||x.id)}</a>`:x.id}</td><td>${CFG.redes[x.ne]||x.ne} · ${x.ac}</td><td class=n>${fmt(x.views||0)}</td><td class=n>${fmt(x.comments||0)}</td><td class=n>${fmt(x.saves||0)}</td><td class=n>${fmt(x.shares||0)}</td></tr>`).join("");
 }
 init().catch(e=>{$("sub").textContent="No se pudieron cargar los datos: "+e.message});
 </script></main></body></html>
