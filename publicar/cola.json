@@ -7,7 +7,7 @@
     "cuando": "2026-12-22T19:00:00-05:00",
     "aprobado": true,
     "publicado": null,
-    "nota": "Aprobado por Sebastian (22 dic); horario confirmado"
+    "nota": "Aprobado por Sebastian (22 dic); versión corregida"
   },
   {
     "id": "lote2-2",
@@ -17,27 +17,27 @@
     "cuando": "2026-12-24T19:00:00-05:00",
     "aprobado": true,
     "publicado": null,
-    "nota": "Aprobado por Sebastian (22 dic); horario confirmado"
+    "nota": "Aprobado por Sebastian (22 dic); versión corregida"
   },
   {
     "id": "lote2-3",
     "cuenta": "casobit",
-    "video": "",
+    "video": "reels/lote2/3_chatbot_camioneta_1_dolar.mp4",
     "texto": "🚙 80 mil dólares… por 1 dólar. O casi.\n🤖 En 2023, un concesionario de California puso un chatbot con ChatGPT. Un ingeniero le dio una orden y el bot aceptó vender una Tahoe 2024 por 1 dólar, \"legalmente vinculante\".\n🧠 Esto se llama manipular a la IA con palabras (inyección de instrucciones).\n💬 ¿Debió vendérsela? Comenta 1 (sí) o 2 (no).\n📌 Mándaselo a alguien que vende online con chatbots.\nFuente: GM Authority, 2023. No se llevó la camioneta. Recreación ilustrada.\n🎯 ¿Te atreves al reto de IA de hoy? Link en mi perfil.\n#chatgpt #IA #chatbot #negocios #inteligenciaartificial",
     "cuando": "2026-12-29T19:00:00-05:00",
-    "aprobado": false,
+    "aprobado": true,
     "publicado": null,
-    "nota": "Video en corrección; falta subirlo"
+    "nota": "Aprobado por Sebastian (22 dic); versión corregida"
   },
   {
     "id": "lote2-4",
     "cuenta": "casobit",
-    "video": "",
+    "video": "reels/lote2/4_aerolinea_chatbot.mp4",
     "texto": "✈️ \"El chatbot es responsable de sus propios actos\", dijo la aerolínea. El tribunal no le creyó.\n📄 El chatbot de Air Canada le dijo a Jake que podía pedir la tarifa de duelo después del viaje. Era falso. En 2024, el tribunal obligó a la aerolínea a pagarle 812 dólares canadienses.\n✅ Lección para empresas: lo que dice tu chatbot, lo dices tú.\n💬 ¿Justo o injusto? Comenta.\n📌 Mándaselo a alguien que viaja seguido.\nFuente: CBS News, 2024. Recreación ilustrada.\n🎯 ¿Te atreves al reto de IA de hoy? Link en mi perfil.\n#aircanada #chatbot #IA #derechosdelconsumidor #inteligenciaartificial",
     "cuando": "2026-12-31T19:00:00-05:00",
-    "aprobado": false,
+    "aprobado": true,
     "publicado": null,
-    "nota": "Video en corrección; falta subirlo"
+    "nota": "Aprobado por Sebastian (22 dic); versión corregida"
   },
   {
     "id": "lote2-5",
@@ -47,7 +47,7 @@
     "cuando": "2027-01-05T19:00:00-05:00",
     "aprobado": true,
     "publicado": null,
-    "nota": "Aprobado por Sebastian (22 dic); horario confirmado"
+    "nota": "Aprobado por Sebastian (22 dic); versión corregida"
   },
   {
     "id": "lote2-6",
@@ -57,6 +57,6 @@
     "cuando": "2027-01-07T19:00:00-05:00",
     "aprobado": true,
     "publicado": null,
-    "nota": "Aprobado por Sebastian (22 dic); horario confirmado"
+    "nota": "Aprobado por Sebastian (22 dic); versión corregida"
   }
 ]
