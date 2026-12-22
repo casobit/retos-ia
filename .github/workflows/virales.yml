@@ -1,0 +1,23 @@
+name: Reels virales
+on:
+  schedule: [{cron: "0 12 * * 1"}]   # lunes 7:00 a. m. Lima
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: virales
+  cancel-in-progress: false
+jobs:
+  buscar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 scripts/virales.py
+        env:
+          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          IG_TOKEN: ${{ secrets.IG_TOKEN }}
+      - run: |
+          git config user.name "virales-bot"; git config user.email "bot@users.noreply.github.com"
+          git add virales/ && (git diff --cached --quiet || (git commit -m "Reels virales de la semana" && git pull --rebase -q && git push))
