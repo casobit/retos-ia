@@ -214,5 +214,9 @@ document.getElementById("reset").onclick=()=>{S=base();save();home();toast("Prog
 fetch("retos.json").then(r=>r.json()).then(j=>{D=j;home()}).catch(()=>{app.innerHTML='<div class="card">No se pudieron cargar los retos.</div>'});
 }
 </script>
+<script>
+/* Contador de visitas gratis (Cloudflare Web Analytics). Pegar aquí el token cuando se cree la cuenta; vacío = desactivado. */
+(function(){var T="";if(!T)return;var s=document.createElement("script");s.defer=true;s.src="https://static.cloudflareinsights.com/beacon.min.js";s.setAttribute("data-cf-beacon",JSON.stringify({token:T}));document.head.appendChild(s)})();
+</script>
 </body>
 </html>
