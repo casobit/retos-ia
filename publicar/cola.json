@@ -1,1 +1,62 @@
-[]
+[
+  {
+    "id": "lote2-1",
+    "cuenta": "casobit",
+    "video": "reels/lote2/1_llamada_3_07.mp4",
+    "texto": "📞 3:07 a.m. Una voz idéntica a la de su hijo pide dinero… pero no era él.\n🧠 Con unos segundos de audio de tus redes, la IA puede copiar una voz.\n✅ Protégete:\n1️⃣ Acuerda una palabra clave familiar.\n2️⃣ Si te piden dinero con prisa, cuelga y llama tú al número de siempre.\n3️⃣ Nunca deposites sin confirmar.\n💬 ¿Tu familia ya tiene una palabra clave? Comenta SÍ o NO.\n📌 Guárdalo y mándaselo a tu mamá.\n⚠️ Recreación basada en estafas reales reportadas por la FTC.\n🎯 ¿Te atreves al reto de IA de hoy? Link en mi perfil.\n#inteligenciaartificial #estafas #IA #seguridad #vozclonada",
+    "cuando": "2026-12-24T19:00:00-05:00",
+    "aprobado": false,
+    "publicado": null,
+    "nota": "Horario por confirmar"
+  },
+  {
+    "id": "lote2-2",
+    "cuenta": "casobit",
+    "video": "reels/lote2/2_videollamada_25_millones.mp4",
+    "texto": "🎥 Todos en la videollamada eran falsos… menos él.\n💸 Hong Kong, 2024: un empleado hizo 15 transferencias (unos US$25 millones) tras una videollamada con su \"director\" y \"colegas\". Eran deepfakes.\n✅ Regla de oro: si te piden dinero con prisa y en secreto, confirma por otro canal.\n💬 ¿Tú habrías desconfiado? Comenta CONFÍO o DUDO.\n📌 Mándaselo a quien maneja pagos en tu trabajo.\nFuente: Fortune / CNN (caso Arup, 2024). Recreación ilustrada.\n🎯 ¿Te atreves al reto de IA de hoy? Link en mi perfil.\n#deepfake #IA #estafas #ciberseguridad #inteligenciaartificial",
+    "cuando": "2026-12-29T19:00:00-05:00",
+    "aprobado": false,
+    "publicado": null,
+    "nota": "Horario por confirmar"
+  },
+  {
+    "id": "lote2-3",
+    "cuenta": "casobit",
+    "video": "",
+    "texto": "🚙 80 mil dólares… por 1 dólar. O casi.\n🤖 En 2023, un concesionario de California puso un chatbot con ChatGPT. Un ingeniero le dio una orden y el bot aceptó vender una Tahoe 2024 por 1 dólar, \"legalmente vinculante\".\n🧠 Esto se llama manipular a la IA con palabras (inyección de instrucciones).\n💬 ¿Debió vendérsela? Comenta 1 (sí) o 2 (no).\n📌 Mándaselo a alguien que vende online con chatbots.\nFuente: GM Authority, 2023. No se llevó la camioneta. Recreación ilustrada.\n🎯 ¿Te atreves al reto de IA de hoy? Link en mi perfil.\n#chatgpt #IA #chatbot #negocios #inteligenciaartificial",
+    "cuando": "2026-12-31T19:00:00-05:00",
+    "aprobado": false,
+    "publicado": null,
+    "nota": "Video en corrección; falta subirlo"
+  },
+  {
+    "id": "lote2-4",
+    "cuenta": "casobit",
+    "video": "",
+    "texto": "✈️ \"El chatbot es responsable de sus propios actos\", dijo la aerolínea. El tribunal no le creyó.\n📄 El chatbot de Air Canada le dijo a Jake que podía pedir la tarifa de duelo después del viaje. Era falso. En 2024, el tribunal obligó a la aerolínea a pagarle 812 dólares canadienses.\n✅ Lección para empresas: lo que dice tu chatbot, lo dices tú.\n💬 ¿Justo o injusto? Comenta.\n📌 Mándaselo a alguien que viaja seguido.\nFuente: CBS News, 2024. Recreación ilustrada.\n🎯 ¿Te atreves al reto de IA de hoy? Link en mi perfil.\n#aircanada #chatbot #IA #derechosdelconsumidor #inteligenciaartificial",
+    "cuando": "2027-01-05T19:00:00-05:00",
+    "aprobado": false,
+    "publicado": null,
+    "nota": "Video en corrección; falta subirlo"
+  },
+  {
+    "id": "lote2-5",
+    "cuenta": "casobit",
+    "video": "reels/lote2/5_abogado_chatgpt.mp4",
+    "texto": "⚖️ Le preguntó a ChatGPT si los casos eran reales. Dijo que sí. No lo eran.\n📚 Nueva York, 2023: 6 casos inventados presentados ante un juez federal. Multa de 5.000 dólares.\n✅ La IA suena segura incluso cuando inventa: verifica siempre las fuentes.\n💬 ¿De quién fue la culpa? Comenta 1 (abogado) o 2 (IA).\n📌 Mándaselo a quien usa IA en el trabajo.\nFuente: CBS News (Mata v. Avianca, 2023). Recreación ilustrada.\n🎯 ¿Te atreves al reto de IA de hoy? Link en mi perfil.\n#chatgpt #abogados #IA #alucinaciones #inteligenciaartificial",
+    "cuando": "2027-01-07T19:00:00-05:00",
+    "aprobado": false,
+    "publicado": null,
+    "nota": "Horario por confirmar"
+  },
+  {
+    "id": "lote2-6",
+    "cuenta": "casobit",
+    "video": "reels/lote2/6_secreto_filtrado.mp4",
+    "texto": "🔐 Copió el código secreto de su empresa… en ChatGPT.\n🏢 2023: ingenieros de Samsung pegaron código interno y una reunión confidencial en ChatGPT. Tres filtraciones en menos de un mes. En mayo, Samsung prohibió la IA generativa en el trabajo.\n✅ Nunca pegues: contraseñas, datos de clientes, código o documentos internos.\n💬 ¿Qué NO pegarías nunca en un chat de IA? Comenta.\n📌 Guárdalo y mándaselo a tu equipo.\nFuente: TechRadar / Fortune, 2023. Recreación ilustrada.\n🎯 ¿Te atreves al reto de IA de hoy? Link en mi perfil.\n#samsung #chatgpt #privacidad #IA #inteligenciaartificial",
+    "cuando": "2027-01-12T19:00:00-05:00",
+    "aprobado": false,
+    "publicado": null,
+    "nota": "Horario por confirmar"
+  }
+]
