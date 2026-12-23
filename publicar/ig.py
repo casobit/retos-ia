@@ -55,6 +55,15 @@ def url_video(item):
     return v if v.startswith("http") else urllib.parse.urljoin(PAGINA, v)
 
 
+def ya_publicado(ig, texto):
+    """Busca entre las últimas publicaciones una con el mismo inicio de texto."""
+    inicio = texto.strip()[:80]
+    for m in llamar("GET", f"{ig}/media", fields="id,caption,timestamp,permalink", limit=25).get("data", []):
+        if (m.get("caption") or "").strip()[:80] == inicio:
+            return m
+    return None
+
+
 def publicar():
     cola = json.loads(COLA.read_text(encoding="utf-8"))
     ahora = datetime.now(timezone.utc)
@@ -65,6 +74,12 @@ def publicar():
         if datetime.fromisoformat(item["cuando"]) > ahora:
             continue
         ig = CUENTAS[item["cuenta"]]["ig_id"]
+        ya = ya_publicado(ig, item["texto"])
+        if ya:  # se publicó antes pero no se guardó en la cola: no repetir
+            print(f"{item['id']} ya estaba en Instagram (media {ya['id']}); solo se marca.")
+            item["publicado"] = {"media_id": ya["id"], "fecha": ya.get("timestamp"), "permalink": ya.get("permalink")}
+            cambios = True
+            continue
         print(f"Publicando {item['id']} en {item['cuenta']}...")
         cont = llamar("POST", f"{ig}/media", media_type="REELS", video_url=url_video(item),
                       caption=item["texto"], share_to_feed="true")
@@ -78,7 +93,9 @@ def publicar():
         else:
             raise SystemExit(f"El video {item['id']} tardó demasiado en procesarse")
         pub = llamar("POST", f"{ig}/media_publish", creation_id=cont["id"])
-        item["publicado"] = {"media_id": pub["id"], "fecha": datetime.now(timezone.utc).isoformat(timespec="seconds")}
+        enlace = llamar("GET", pub["id"], fields="permalink").get("permalink")
+        item["publicado"] = {"media_id": pub["id"], "fecha": datetime.now(timezone.utc).isoformat(timespec="seconds"), "permalink": enlace}
+        print(f"  Enlace: {enlace}")
         cambios = True
         print(f"  Publicado: media {pub['id']}")
     if cambios:
