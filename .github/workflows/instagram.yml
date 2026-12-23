@@ -2,7 +2,7 @@ name: Instagram
 
 on:
   schedule:
-    - cron: "5 * * * *"    # cada hora: publica lo aprobado cuya hora ya llegó
+    - cron: "7,22,37,52 * * * *"  # cada 15 min (fuera de la hora exacta, que GitHub suele saltarse): publica lo aprobado cuya hora ya llegó
     - cron: "30 11 * * *"  # 6:30 AM Lima: guarda estadísticas
   workflow_dispatch:
     inputs:
