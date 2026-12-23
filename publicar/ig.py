@@ -22,7 +22,8 @@ AQUI = Path(__file__).parent
 CUENTAS = json.loads((AQUI / "cuentas.json").read_text(encoding="utf-8"))
 COLA = AQUI / "cola.json"
 STATS = AQUI / "estadisticas.enc.json"  # cifrado con PANEL_CLAVE (ver scripts/cifrado.py)
-PAGINA = os.environ.get("PAGINA", "https://sebastianpenaap.github.io/retos-ia/")
+_REPO = os.environ.get("GITHUB_REPOSITORY", "casobit/retos-ia")  # dueño/nombre; sigue al repo si se renombra
+PAGINA = os.environ.get("PAGINA") or f"https://{_REPO.split('/')[0].lower()}.github.io/{_REPO.split('/')[1]}/"
 TOKEN = os.environ.get("IG_TOKEN", "")
 
 

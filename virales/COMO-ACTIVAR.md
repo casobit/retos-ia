@@ -13,12 +13,12 @@ Necesita dos claves gratis guardadas como secretos del repositorio. Ninguna pide
 Copia tu clave de https://aistudio.google.com/apikey (la misma que ya usas o una nueva).
 
 ## 3. Guardarlas en GitHub
-1. Entra a https://github.com/sebastianpenaap/retos-ia/settings/secrets/actions → **New repository secret**.
+1. Entra a https://github.com/casobit/retos-ia/settings/secrets/actions → **New repository secret**.
 2. Name: `YOUTUBE_API_KEY`, Secret: la clave de YouTube → **Add secret**.
 3. Repite con Name: `GEMINI_API_KEY` y la clave de Gemini.
 
 Listo. Cada lunes a las 7 a. m. (Lima) se crea el resumen en la carpeta `virales/`.
-Para probarlo ya: https://github.com/sebastianpenaap/retos-ia/actions/workflows/virales.yml → **Run workflow**.
+Para probarlo ya: https://github.com/casobit/retos-ia/actions/workflows/virales.yml → **Run workflow**.
 
 Límites gratis: YouTube da 10.000 unidades al día y esto gasta unas 600 a la semana.
 Gemini "mira" 3 videos por semana, muy por debajo del límite gratis.
