@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Escudo anti-estafas con IA · Guía gratis</title>
+<meta name="description" content="5 reglas simples para que la IA no te estafe: voces clonadas, videollamadas falsas, mensajes perfectos y más. Guía gratis de @casobit.">
+<meta property="og:title" content="Escudo anti-estafas con IA">
+<meta property="og:description" content="5 reglas simples para que la IA no te estafe. Guía gratis.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#eef2ff,#0a0d18);--card:light-dark(#fff,#141a2e);--ink:light-dark(#0b0d14,#eef1fb);--mute:light-dark(#4a5170,#a9b1cc);--co:#1240e0;--co2:light-dark(#1240e0,#5b7cff);--line:light-dark(#d5dcf5,#26304f);--hot:#ff5a1f;--ok:light-dark(#0a7d46,#3ad68a);--okbg:light-dark(#e3f6ec,#0f2a1e);--bad:light-dark(#c0262d,#ff7a7f);--badbg:light-dark(#fde8e8,#33161a)}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",system-ui,sans-serif;line-height:1.12;margin:0}
+a{color:var(--co2)}
+.top{background:var(--co);color:#fff;padding:18px max(16px,4vw) 70px}
+.wrap{max-width:620px;margin:0 auto}
+.brand{font:700 15px "Space Grotesk",sans-serif;opacity:.9;letter-spacing:.3px}
+.tag{display:inline-block;background:var(--hot);color:#fff;font:700 13px Inter,sans-serif;border-radius:99px;padding:4px 10px;margin:22px 0 12px;letter-spacing:.5px}
+.top h1{font-size:clamp(34px,8.5vw,52px)}
+.top p{margin:12px 0 0;font-size:18px;opacity:.92;max-width:30em}
+main{max-width:620px;margin:-48px auto 0;padding:0 16px 32px}
+.card{background:var(--card);border-radius:22px;padding:clamp(20px,4.5vw,30px);box-shadow:0 8px 28px rgba(18,64,224,.12);margin-bottom:16px}
+.n{display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;align-items:start}
+@media (max-width:520px){.n{grid-template-columns:minmax(0,1fr);gap:8px}.n>b{width:38px!important;height:38px!important;font-size:19px!important}}
+.n>b{display:grid;place-items:center;width:44px;height:44px;border-radius:14px;background:var(--co2);color:#fff;font:700 22px "Space Grotesk",sans-serif}
+.card h2{font-size:clamp(23px,5.4vw,29px);margin:6px 0 4px}
+.case{color:var(--mute);font-size:15px;margin:0 0 14px}
+.do{background:var(--okbg);border-left:4px solid var(--ok);border-radius:12px;padding:12px 14px;margin:12px 0 0}
+.do b{color:var(--ok)}
+.dont{background:var(--badbg);border-left:4px solid var(--bad);border-radius:12px;padding:12px 14px;margin:12px 0 0}
+.dont b{color:var(--bad)}
+ul{margin:8px 0 0;padding-left:20px}li{margin:4px 0}
+.quote{background:var(--bg);border-radius:14px;padding:14px 16px;margin-top:12px;font-weight:500}
+.formula{font:700 clamp(22px,5.6vw,28px)/1.25 "Space Grotesk",sans-serif;text-align:center;padding:18px 10px;background:var(--bg);border-radius:16px;margin-top:12px}
+.formula span{color:var(--hot)}
+.big{background:var(--co);color:#fff}
+.big h2{color:#fff}
+.big p{opacity:.92}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;min-height:52px;border-radius:14px;font:600 17px Inter,sans-serif;text-decoration:none;border:0;cursor:pointer;width:100%;margin-top:12px;padding:12px 18px}
+.btn.w{background:#fff;color:var(--co)}
+.btn.g{background:transparent;color:#fff;border:2px solid rgba(255,255,255,.45)}
+.btn.s{background:var(--co2);color:#fff}
+.btn:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+.check{list-style:none;padding:0}
+.check li{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid var(--line)}
+.check li:last-child{border:0}
+.check i{flex:none;font-style:normal;font-weight:700;color:var(--hot)}
+footer{max-width:620px;margin:0 auto;padding:0 16px 40px;color:var(--mute);font-size:13px}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;font-size:14px;opacity:0;transition:opacity .3s;pointer-events:none}
+.toast.on{opacity:1}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <div class="brand">@casobit · Retos de IA</div>
+    <span class="tag">GUÍA GRATIS · 2 MINUTOS</span>
+    <h1>Escudo anti-estafas con IA</h1>
+    <p>Hoy la IA puede copiar una voz, una cara y la forma en que escribes. Estas 5 reglas te protegen a ti y a tu familia.</p>
+  </div>
+</header>
+
+<main>
+  <section class="card">
+    <div class="n"><b>1</b><div>
+      <h2>Ten una palabra clave familiar</h2>
+      <p class="case">Con unos segundos de audio de tus redes, la IA puede imitar tu voz. Así llaman a mamás y abuelos pidiendo dinero "urgente".</p>
+      <div class="do"><b>Hazlo hoy:</b>
+        <ul>
+          <li>Elijan una palabra rara que nadie adivine (nada de mascotas ni fechas).</li>
+          <li>No la escriban en chats ni en redes. Díganla en persona.</li>
+          <li>Si alguien "de la familia" pide dinero, pregunta la palabra. Si no la sabe, cuelga.</li>
+        </ul>
+      </div>
+      <div class="quote">Mensaje para tu familia: "Si un día me oyes pidiendo dinero con prisa, pregúntame nuestra palabra. Si no la digo, no soy yo."</div>
+    </div></div>
+  </section>
+
+  <section class="card">
+    <div class="n"><b>2</b><div>
+      <h2>Si hay prisa, secreto y dinero, detente</h2>
+      <p class="case">En 2024, un empleado en Hong Kong transfirió unos US$25 millones después de una videollamada con su "jefe" y sus "colegas". Todos eran falsos, hechos con IA.</p>
+      <div class="formula">Prisa <span>+</span> secreto <span>+</span> dinero <span>=</span> ALTO</div>
+      <div class="do"><b>Qué hacer:</b> cuelga y llama tú al número de siempre, el que ya tenías guardado. Nunca al número que te dieron en esa llamada o mensaje.</div>
+    </div></div>
+  </section>
+
+  <section class="card">
+    <div class="n"><b>3</b><div>
+      <h2>Un mensaje perfecto ya no es prueba de nada</h2>
+      <p class="case">Antes, las faltas de ortografía delataban la estafa. Ahora la IA escribe correos, mensajes y páginas falsas sin un solo error.</p>
+      <div class="do"><b>Qué mirar en vez de la ortografía:</b>
+        <ul>
+          <li>¿Quién lo envía de verdad? Revisa el número o el correo completo.</li>
+          <li>¿Te pide entrar a un enlace o dar un código? No lo hagas desde el mensaje.</li>
+          <li>Entra tú mismo a la app o página oficial del banco o la tienda.</li>
+        </ul>
+      </div>
+    </div></div>
+  </section>
+
+  <section class="card">
+    <div class="n"><b>4</b><div>
+      <h2>Lo que nunca pegas en un chat de IA</h2>
+      <p class="case">En 2023, ingenieros de Samsung pegaron código secreto y notas de una reunión en ChatGPT. La empresa terminó prohibiendo la IA en el trabajo.</p>
+      <div class="dont"><b>Nunca pegues:</b>
+        <ul>
+          <li>Contraseñas, códigos de verificación o claves del banco.</li>
+          <li>Tu DNI, el de otros o datos de clientes.</li>
+          <li>Documentos internos o contratos de tu trabajo.</li>
+        </ul>
+      </div>
+      <div class="do"><b>Truco:</b> revisa en los ajustes de tu app de IA si tus chats se usan para entrenarla, y desactívalo si no quieres.</div>
+    </div></div>
+  </section>
+
+  <section class="card">
+    <div class="n"><b>5</b><div>
+      <h2>La IA suena segura incluso cuando inventa</h2>
+      <p class="case">En 2023, un abogado de Nueva York presentó ante un juez 6 casos que ChatGPT se había inventado. Le preguntó si eran reales y le dijo que sí. Lo multaron con 5.000 dólares.</p>
+      <div class="do"><b>Pídele esto:</b> "Si no estás seguro, dímelo. Dame enlaces que yo pueda revisar."</div>
+      <p class="case" style="margin-top:12px">Y antes de usar un dato importante (salud, dinero, leyes), confírmalo en una fuente oficial.</p>
+    </div></div>
+  </section>
+
+  <section class="card">
+    <h2>Antes de pagar o transferir, 3 preguntas</h2>
+    <ul class="check">
+      <li><i>?</i><span>¿Me están apurando o pidiendo que no le cuente a nadie?</span></li>
+      <li><i>?</i><span>¿Lo confirmé por otro canal, con un número que yo ya tenía?</span></li>
+      <li><i>?</i><span>Si es "un familiar", ¿me dijo nuestra palabra clave?</span></li>
+    </ul>
+    <p class="case" style="margin:10px 0 0">Si alguna respuesta te deja dudando, no pagues todavía.</p>
+  </section>
+
+  <section class="card big">
+    <h2>¿Lo detectarías a tiempo?</h2>
+    <p>Pon a prueba tu ojo con el reto del día: 3 preguntas, 1 minuto. Suma racha y sube de nivel.</p>
+    <a class="btn w" href="../?ref=guia-escudo">Hacer el reto de hoy</a>
+    <button class="btn g" id="share" type="button">Mandar la guía a mi familia</button>
+  </section>
+</main>
+
+<footer>
+  Guía gratis de @casobit en Instagram. Los casos citados son reales y fueron reportados por medios como CNN, Fortune, TechRadar y CBS News.
+</footer>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+document.getElementById('share').addEventListener('click',async()=>{
+  const url=location.href.split('?')[0];
+  const text='Mira esta guía corta para que la IA no nos estafe. Hagamos nuestra palabra clave familiar: ';
+  if(navigator.share){try{await navigator.share({title:'Escudo anti-estafas con IA',text,url});return}catch(e){if(e.name==='AbortError')return}}
+  location.href='https://wa.me/?text='+encodeURIComponent(text+url);
+});
+</script>
+</body>
+</html>
