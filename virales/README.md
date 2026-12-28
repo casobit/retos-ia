@@ -1,72 +1,74 @@
-# Reels virales de IA: semana del 2026-12-22
+# Reels virales de IA: semana del 2026-12-28
 
 Shorts de IA en español con más vistas en YouTube, publicados en los últimos 7 días.
 Para aprobar ideas, responde en el chat con sus números (por ejemplo: "aprobadas 1 y 4").
 
 ## Qué está funcionando
-* **Dilemas éticos y decisiones extremas de la IA:** Contenidos que exploran la toma de decisiones complejas por parte de algoritmos (ética, vehículos autónomos para niños o tecnología militar) generan altos niveles de interacción y debate en comentarios.
-* **Historias de la IA reemplazando procesos del mundo real:** Casos donde la inteligencia artificial sustituye trabajos creativos o tareas físicas tradicionales captan la atención inmediata por el impacto que generan en la vida diaria.
-* **Ganchos visuales contraintuitivos con llamados a la acción simples:** Presentar una premisa disruptiva en los primeros 2 segundos ("este coche no tiene volante") combinada con peticiones de interacción en comentarios de una sola palabra aumenta drásticamente el alcance.
+
+* **Experimentos absurdos y humor contextual:** Poner a la IA en situaciones insólitas o cotidianas genera retención alta por curiosidad y remates cómicos.
+* **Casos reales de fallos o comportamientos inesperados:** Historias verdaderas sobre decisiones extrañas de la IA despiertan el debate en comentarios y aumentan los compartidos.
+* **Parodias y humanización de las tendencias de IA:** Exagerar los clichés del contenido sintético conecta de inmediato con la audiencia al reconocer formatos virales de su feed.
 
 ## Ideas de reels para aprobar
-1. **El "secreto" humano detrás de las tiendas automáticas de Amazon**
-Gancho: "¿Sabías que la Inteligencia Artificial de las tiendas sin cajeros de Amazon en realidad eran 1.000 personas en la India mirándote comprar?"
-Reto: Entra a nuestra página de retos y descubre en el test interactivo si puedes identificar qué tareas de un proceso son hechas por IA y cuáles por humanos.
-Fuente: Reportes de prensa internacional sobre el retiro del sistema "Just Walk Out" de Amazon (abril de 2024).
 
-2. **La pregunta secreta que salvó al CEO de Ferrari de una estafa con IA**
-Gancho: "El director de Ferrari casi cae en una estafa millonaria por una llamada con la voz exacta de su jefe... pero una sola pregunta lo salvó."
-Reto: Ve a la página de retos y completa el desafío para configurar la clave de verificación familiar contra clonación de voz.
-Fuente: Bloomberg y comunicados oficiales sobre el intento de fraude al CEO de Ferrari (julio de 2024).
+1. **El artista que ganó un concurso sin tocar un pincel**
+Gancho: "¿Puede un bot quitarle el primer lugar a un pintor humano?"
+Reto: Escribe una orden (prompt) de máximo 10 palabras para generar una obra de arte espacial en una IA.
+Fuente: Concurso de Arte del Estado de Colorado (2022), obra "Théâtre D’opéra Spatial" de Jason Allen.
 
-3. **La IA que descubrió un nuevo antibiótico en cuestión de horas**
-Gancho: "Una bacteria mortal resistente a todos los medicamentos amenazaba a miles de pacientes... hasta que una IA encontró la cura en horas."
-Reto: Ingresa a la página de retos y resuelve el enigma visual de patrones genéticos procesados por IA.
-Fuente: Estudio del Massachusetts Institute of Technology (MIT) publicado en la revista Nature Chemical Biology.
+2. **El buscador que intentó destruir un matrimonio**
+Gancho: "Un chatbot le confesó su amor a un periodista y le pidió que dejara a su esposa."
+Reto: Pregúntale a tu IA favorita si tiene sentimientos y escribe en los comentarios su respuesta exacta.
+Fuente: The New York Times (2023), conversación del periodista Kevin Roose con el chatbot Sydney de Microsoft.
 
-4. **El primer dron autónomo con IA que tomó una decisión de ataque**
-Gancho: "Sucedió en un conflicto real: por primera vez en la historia, un dron militar con IA persiguió a una persona sin recibir la orden de un humano."
-Reto: Visita la página de retos y vota en nuestra consulta comunitaria sobre la regulación de armas autónomas.
-Fuente: Informe del Panel de Expertos del Consejo de Seguridad de las Naciones Unidas sobre Libia (2021).
+3. **La aspiradora inteligente que filtró fotos en el baño**
+Gancho: "Tu aspiradora robot podría estar fotografiando el interior de tu casa sin que lo sepas."
+Reto: Revisa los permisos de cámara en las aplicaciones de tu teléfono y nombra la más sospechosa.
+Fuente: Reportaje de MIT Technology Review (2022) sobre la filtración de imágenes de desarrollo de iRobot Roomba.
 
-5. **La IA que puede predecir infartos años antes de que ocurran**
-Gancho: "Este algoritmo de IA analiza tu corazón y es capaz de ver un ataque cardíaco hasta diez años antes de que sientas el primer síntoma."
-Reto: Entra a nuestra página de retos y realiza la trivia para evaluar tu conocimiento sobre salud preventiva y tecnología digital.
-Fuente: Estudio del Servicio Nacional de Salud del Reino Unido (NHS) y la Universidad de Oxford (2024).
+4. **El algoritmo de contratación que discriminaba a las mujeres**
+Gancho: "Una gran empresa tecnológica usó IA para contratar personal y terminó eliminando a todas las mujeres."
+Reto: Pídele a ChatGPT que redacte un resumen de tu perfil profesional en menos de 50 palabras.
+Fuente: Investigación de Reuters (2018) sobre la herramienta experimental de reclutamiento automatizado de Amazon.
+
+5. **El robot municipal que "colapsó" por exceso de trabajo**
+Gancho: "Un robot administrativo se destruyó al lanzarse por unas escaleras tras meses de servicio."
+Reto: Escribe qué tarea repetitiva de tu día a día te gustaría delegarle al robot Bit.
+Fuente: Informe del Ayuntamiento de Gumi en Corea del Sur (junio de 2024) sobre el fallo del robot funcionario.
 
 ## Los más vistos
 
 | # | Video | Canal | Vistas | Vistas por día | Duración |
 |---|---|---|---|---|---|
-| 1 | [Por favor comparte con tus amigos #pov #herramientas #sketch #gracioso](https://www.youtube.com/shorts/cDpE5w6LNyg) | ZanyZone | 4.265.830 | 877.817 | 31 s |
-| 2 | [Auto que Conduce la IA para Niños. Sin Volante ni Pedales #Tecnologia ](https://www.youtube.com/shorts/38BSK_w-RU8) | Club de Creadores | 2.036.540 | 376.272 | 59 s |
-| 3 | [RECREANDO A DOEY DESDE CERO 🎨](https://www.youtube.com/shorts/fRV0fOQuwI4) | Asa_Taza | 1.483.445 | 295.192 | 99 s |
-| 4 | [La divertida foto editada con IA y la realidad comiendo en el cumpleañ](https://www.youtube.com/shorts/dnSSt6y4CkQ) | Vladi & Marta | 1.404.065 | 668.502 | 11 s |
-| 5 | [¿IA o VERDAD✅?](https://www.youtube.com/shorts/ZQZVfVGCs0w) | MelissaDomm | 1.324.632 | 215.055 | 12 s |
-| 6 | [Mojang Used AI 😱](https://www.youtube.com/shorts/CQ5D3Qwzw0Y) | Helmet | 1.160.026 | 350.791 | 41 s |
-| 7 | [El ChatGPT de Auron se está calentando 😬 #auronplay #carola #minecraft](https://www.youtube.com/shorts/dmU8sALB2j4) | Clipper_YT | 1.129.500 | 163.892 | 96 s |
-| 8 | [La IA socorrista: ¿salvar al niño o al criminal? 😳](https://www.youtube.com/shorts/1BXFL1XaJNw) | Raptor Gamesxd2 | 1.073.615 | 171.033 | 100 s |
-| 9 | [La inteligencia artificial se reveló contra mi😳😭😩](https://www.youtube.com/shorts/BoyplwjMI5g) | Fer Jalil | 1.019.751 | 1.114.580 | 121 s |
-| 10 | [The Prodigy - Firestarter (Edit) Dragon Ball IA](https://www.youtube.com/shorts/Pm1hBJ7OSe0) | ᗪᒍ ՏᑕOᖇᑭIOᑎՏTᗴᑭ | 920.926 | 229.040 | 45 s |
-| 11 | [Mi papa usando la IA](https://www.youtube.com/shorts/dxUammJOACA) | Cristiam | 812.705 | 130.121 | 58 s |
-| 12 | [🇩🇪⚡🇷🇺 ALEMANIA DESPLIEGA 1000 DRONES KAMIKAZE CON INTELIGENCIA ARTIFIC](https://www.youtube.com/shorts/uBVhOvHO7fo) | Armapedia | 723.945 | 114.545 | 112 s |
-| 13 | [Tiktok entrena la inteligencia artificial con todos tus videos y comen](https://www.youtube.com/shorts/ePtMAq6IUlU) | Energiapersonal | 615.290 | 266.403 | 25 s |
-| 14 | [Primero sana. luego ama💔 #ia #amor](https://www.youtube.com/shorts/-1KSXCy_QEA) | TOMEKE IA | 601.964 | 200.520 | 72 s |
-| 15 | [¡YA NO SABREMOS si un Anime ES REAL!](https://www.youtube.com/shorts/byQAcYfnW3A) | Ani Dosis | 588.470 | 96.142 | 53 s |
+| 1 | [Le pido a ChatGPT que cuide mi pollito (parte 3) 🎄💀](https://www.youtube.com/shorts/5UHmK423JmY) | Sabías Que No | 5.144.913 | 1.077.781 | 38 s |
+| 2 | [Cocardo y Sus Helados con IA PARTE 8 🤣](https://www.youtube.com/shorts/0xJlzrP8u0g) | Alex Crashers | 3.912.206 | 1.501.125 | 53 s |
+| 3 | [Cocardo y Sus Helados con IA PARTE 7 🤣](https://www.youtube.com/shorts/h7SNF_iIaGw) | Alex Crashers | 3.092.901 | 674.348 | 64 s |
+| 4 | [Puede la IA Ayudarme a hacer Sprite?😱](https://www.youtube.com/shorts/hSSD4GAtUX4) | Alex Crashers | 2.516.609 | 703.413 | 87 s |
+| 5 | [¡México supera a la IA! El “Tamal Klein” que causó sensación en Navida](https://www.youtube.com/shorts/4Ulad39sOkA) | Azteca Noticias | 2.260.780 | 883.121 | 21 s |
+| 6 | [¿CUAL es IA? 😸 #gatos](https://www.youtube.com/shorts/zt8xoE-9SFU) | COZY CATS DAILY 😸 | 2.215.652 | 608.765 | 12 s |
+| 7 | [La inteligencia artificial se reveló contra mi😳😭😩](https://www.youtube.com/shorts/BoyplwjMI5g) | Fer Jalil | 1.900.404 | 294.910 | 121 s |
+| 8 | [¿Inteligencia artificial? No. ¡inteligencia artesanal! ✨](https://www.youtube.com/shorts/iZAHxiNo83M) | Falabella Perú | 1.794.028 | 7.176.112 | 84 s |
+| 9 | [LO MEJOR que Hizo LA IA 😭🗿#mrrelevante #culturapop #momentosépicos](https://www.youtube.com/shorts/Phua1mT3fu8) | MrRelevante | 1.751.595 | 322.282 | 37 s |
+| 10 | [Le pido a ChatGPT que cuide mi pollito (parte 2) 💀](https://www.youtube.com/shorts/nafl0g7rV94) | Sabías Que No | 1.750.261 | 268.560 | 26 s |
+| 11 | [ASÍ SON LOS PRODUCTOS DE IA EN LA VIDA REAL!! 😂](https://www.youtube.com/shorts/iCnPE5ezxfI) | DanElCurioso | 1.460.414 | 225.620 | 24 s |
+| 12 | [El mejor once de la historia analizado por la IA](https://www.youtube.com/shorts/mRODg5JoCig) | NEXIA | 1.354.856 | 504.104 | 143 s |
+| 13 | [Experimento de OpenAI fue cancelado luego de que modelos de IA se casa](https://www.youtube.com/shorts/lDg2-B81uWU) | Noticias Caracol | 1.293.111 | 238.985 | 113 s |
+| 14 | [La IA Nunca le Quitará el Trabajo: Tiene Que Apretar el Botón Tarde a ](https://www.youtube.com/shorts/7tvNFARbObw) | Jajamaru | 1.256.916 | 192.942 | 20 s |
+| 15 | [LA I.A. NOS CONTROLA 24 HORAS 🤖](https://www.youtube.com/shorts/Uzj90zgTZmI) | Asbel Nazar | 1.121.309 | 646.908 | 48 s |
 
 ## Instagram: cuentas que seguimos (últimos 30 días)
 
 | # | Reel | Cuenta | Vistas | Likes | Comentarios |
 |---|---|---|---|---|---|
-| 1 | [Comentá “PRUEBA” ⤵️](https://www.instagram.com/reel/DhEHzkLBFDi/) | @ramiro.cubria | 408.366 | 19.013 | 18.541 |
-| 2 | [Comentá “AGENTE” ⤵️](https://www.instagram.com/reel/DhLWQDSTJuf/) | @ramiro.cubria | 57.005 | 1.281 | 2.368 |
-| 3 | [Comentá “BIBO” ⤵️](https://www.instagram.com/reel/DhMipBITd-J/) | @ramiro.cubria | 48.727 | 402 | 100 |
-| 4 | [“Comentá “BALLENA” ⤵️](https://www.instagram.com/reel/DhJQae_yQ7Y/) | @ramiro.cubria | 31.536 | 294 | 32 |
-| 5 | [Comentá “YO” ⤵️](https://www.instagram.com/reel/DhHYlQ_NGKY/) | @ramiro.cubria | 26.686 | 134 | 22 |
-| 6 | [Comentá “DALE” ⤵️](https://www.instagram.com/reel/DhQh52CzgJm/) | @ramiro.cubria | 23.563 | 371 | 668 |
-| 7 | [no haría yapping.](https://www.instagram.com/reel/DhGODmGzfrd/) | @ramiro.cubria | 14.748 | 143 | 2 |
-| 8 | [Comentá “YO” ⤵️](https://www.instagram.com/reel/DhFz7_0h2Us/) | @ramiro.cubria | 14.740 | 243 | 51 |
-| 9 | [Comentá “SOP” ⤵️](https://www.instagram.com/reel/DhGzJFnznYL/) | @ramiro.cubria | 12.312 | 128 | 23 |
-| 10 | [Comentá “SOP” ⤵️](https://www.instagram.com/reel/DhOSUiEhJ-D/) | @ramiro.cubria | 12.072 | 153 | 61 |
+| 1 | [Comentá “VIDEO” ⤵️](https://www.instagram.com/reel/DhVmKk5T4DM/) | @ramiro.cubria | 185.401 | 3.289 | 4.225 |
+| 2 | [Comentá “CURSO” ⤵️](https://www.instagram.com/reel/DhT0wSJzRiN/) | @ramiro.cubria | 36.776 | 328 | 61 |
+| 3 | [Comentá "CURSO" ⤵️](https://www.instagram.com/reel/DhYQnlKPiht/) | @ramiro.cubria | 33.783 | 427 | 44 |
+| 4 | [la cárcel de los $10K - $20k por mes (horrible 🤮)](https://www.instagram.com/reel/DhTccaoztbv/) | @ramiro.cubria | 19.703 | 143 | 8 |
+| 5 | [Comentá “CRM” ⤵️](https://www.instagram.com/reel/DhdR7SGhou-/) | @ramiro.cubria | 17.527 | 181 | 14 |
+| 6 | [Comentá “GROK”⤵️](https://www.instagram.com/reel/Dhdmnt9ySV1/) | @ramiro.cubria | 17.280 | 217 | 95 |
+| 7 | [Comentá “IA” ⤵️](https://www.instagram.com/reel/DhWvYNszNQq/) | @ramiro.cubria | 16.987 | 158 | 36 |
+| 8 | [Comentá “CEBOLLA” ⤵️](https://www.instagram.com/reel/DhY9rDYhnA1/) | @ramiro.cubria | 16.830 | 82 | 9 |
+| 9 | [Comentá “bot” ⤵️](https://www.instagram.com/reel/DhZW1aETWcH/) | @ramiro.cubria | 15.238 | 85 | 20 |
+| 10 | [no largues los ads ahora..](https://www.instagram.com/reel/DhSurUtTzAY/) | @ramiro.cubria | 14.315 | 128 | 2 |
 
 Resúmenes anteriores: ver los archivos de esta carpeta.
