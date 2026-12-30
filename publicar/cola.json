@@ -44,18 +44,28 @@
     "id": "lote2-4",
     "cuenta": "casobit",
     "video": "reels/lote2/4_aerolinea_chatbot.mp4",
-    "texto": "✈️ \"El chatbot es responsable de sus propios actos\", dijo la aerolínea. El tribunal no le creyó.\n📄 El chatbot de Air Canada le dijo a Jake que podía pedir la tarifa de duelo después del viaje. Era falso. En 2024, el tribunal obligó a la aerolínea a pagarle 812 dólares canadienses.\n✅ Lección para empresas: lo que dice tu chatbot, lo dices tú.\n💬 ¿Justo o injusto? Comenta.\n📌 Mándaselo a alguien que viaja seguido.\nFuente: CBS News, 2024. Recreación ilustrada.\n🎯 ¿Te atreves al reto de IA de hoy? Link en mi perfil.\n#aircanada #chatbot #IA #derechosdelconsumidor #inteligenciaartificial",
+    "texto": "La aerolínea culpó a su chatbot y el tribunal no le creyó ✈️ ¿Justo o injusto?\n\n🎯 Reto de IA de hoy: link en mi perfil.\n#IA #chatbot #aircanada",
     "cuando": "2026-12-31T19:00:00-05:00",
     "aprobado": true,
     "publicado": null,
     "nota": "Aprobado por Sebastian (22 dic); versión corregida"
   },
   {
+    "id": "3d-pueblo",
+    "cuenta": "casobit",
+    "video": "reels/3d/pueblo_ia_se_apago.mp4",
+    "texto": "Un pueblo le preguntaba todo a la IA. Un día se apagó 🧊 ¿Cuántas veces al día le preguntas tú?\n\n🎯 Reto de IA de hoy: link en mi perfil.\n#IA #inteligenciaartificial #pensamientocritico",
+    "cuando": "2027-01-05T19:00:00-05:00",
+    "aprobado": true,
+    "publicado": null,
+    "nota": "Aprobado por Sebastian (30 dic): 5 ene; r5 y r6 pasan al 7 y 12 ene"
+  },
+  {
     "id": "lote2-5",
     "cuenta": "casobit",
     "video": "reels/lote2/5_abogado_chatgpt.mp4",
-    "texto": "⚖️ Le preguntó a ChatGPT si los casos eran reales. Dijo que sí. No lo eran.\n📚 Nueva York, 2023: 6 casos inventados presentados ante un juez federal. Multa de 5.000 dólares.\n✅ La IA suena segura incluso cuando inventa: verifica siempre las fuentes.\n💬 ¿De quién fue la culpa? Comenta 1 (abogado) o 2 (IA).\n📌 Mándaselo a quien usa IA en el trabajo.\nFuente: CBS News (Mata v. Avianca, 2023). Recreación ilustrada.\n🎯 ¿Te atreves al reto de IA de hoy? Link en mi perfil.\n#chatgpt #abogados #IA #alucinaciones #inteligenciaartificial",
-    "cuando": "2027-01-05T19:00:00-05:00",
+    "texto": "Le preguntó a ChatGPT si los casos eran reales. Dijo que sí. No lo eran ⚖️ ¿Culpa del abogado o de la IA?\n\n🎯 Reto de IA de hoy: link en mi perfil.\n#chatgpt #IA #abogados",
+    "cuando": "2027-01-07T19:00:00-05:00",
     "aprobado": true,
     "publicado": null,
     "nota": "Aprobado por Sebastian (22 dic); versión corregida"
@@ -64,8 +74,8 @@
     "id": "lote2-6",
     "cuenta": "casobit",
     "video": "reels/lote2/6_secreto_filtrado.mp4",
-    "texto": "🔐 Copió el código secreto de su empresa… en ChatGPT.\n🏢 2023: ingenieros de Samsung pegaron código interno y una reunión confidencial en ChatGPT. Tres filtraciones en menos de un mes. En mayo, Samsung prohibió la IA generativa en el trabajo.\n✅ Nunca pegues: contraseñas, datos de clientes, código o documentos internos.\n💬 ¿Qué NO pegarías nunca en un chat de IA? Comenta.\n📌 Guárdalo y mándaselo a tu equipo.\nFuente: TechRadar / Fortune, 2023. Recreación ilustrada.\n🎯 ¿Te atreves al reto de IA de hoy? Link en mi perfil.\n#samsung #chatgpt #privacidad #IA #inteligenciaartificial",
-    "cuando": "2027-01-07T19:00:00-05:00",
+    "texto": "Pegaron el código secreto de Samsung en ChatGPT 🔐 ¿Qué nunca pegarías tú?\n\n🎯 Reto de IA de hoy: link en mi perfil.\n#samsung #chatgpt #IA",
+    "cuando": "2027-01-12T19:00:00-05:00",
     "aprobado": true,
     "publicado": null,
     "nota": "Aprobado por Sebastian (22 dic); versión corregida"
